@@ -1,7 +1,7 @@
 # Base-Clock Spectra, Positivity Criteria, and the Abelian–Non-Abelian Frontier of GRH
 
 > **Preprint & Reproducible Computational Companion** (`November 28, 2026`)
-> Full 32-page mathematical preprint: [`base_clock_spectra_grh.pdf`](base_clock_spectra_grh.pdf) ([LaTeX source](base_clock_spectra_grh.tex))
+> Full 33-page mathematical preprint: [`base_clock_spectra_grh.pdf`](base_clock_spectra_grh.pdf) ([LaTeX source](base_clock_spectra_grh.tex))
 
 ## Overview
 
@@ -28,6 +28,7 @@ This work presents a self-contained analytical, structural, and computational au
 | **Thms. 8.8 & 8.9** | **Universal Compact-Group Torus Obstruction & $E_8$ Real-Form Split:** no compact reductive group $G/\mathbb{Q}$ ($S^3, SU(3), U(6), \operatorname{Spin}(8)$, compact $E_{8(-248)}$) can host $L_3$ with $\rho(c)=-I$, while compact $E_{8(-248)}$ hosts Tier-1 $H_{148}^+(\sqrt{-d})$ | `cyclotomic_bypass_and_tier1_lab.py`, `hyperbolic_unit_phs_lab.py` |
 | **Prop. 8.10** | **PHS $A_{p-1}$-Block Decomposition & `TwistedLattice.conjAut` Compatibility:** $H_{\mathrm{PHS}}(L_p) = \bigoplus_{k=0}^{p-1} p \cdot 2^{2k/p}(pI_{p-1}-J_{p-1})$, $\det = 2^{(p-1)^2}p^{p(2p-3)}$ (verified to $10^{-13}$–$10^{-16}$ for $p=3,5,7$), and `TwistedLattice.lean` passes on $L_3$ (`ratio = 0.4422 < 1`) | `hyperbolic_unit_phs_lab.py` |
 | **Thm. 8.11 & Cor. 8.12** | **Hyperbolic Unit Collapse & Trilemma:** explicit witness unit $v = u_2/u_3 \in U(1)_{L_3/K_3}(\mathcal{O}_{K_3})$ splits into non-torsion Hopf $S^1$ ($|\tau_0(v)|=1$) and hyperbolic ray $\mathbb{R}^\times$ ($|\tau_2(v)| = u_1^{3/2} \approx 7.546$), equalizing algebraic weights across all places and yielding the **Algebraic–Analytic–Arakelov Trilemma** for $p=3$ | `hyperbolic_unit_phs_lab.py` |
+| **Prop. 8.13** | **Exhaustive 803-File Audit & Prime-Discriminant Target $H_{229}^+$:** zero hidden Wall 3 across all 803 files (477,124 lines) of `lsernau/grh-lean`; $H_{229}^+$ ($x^3-4x-1$, disc $+229$ prime, $\gcd(229,18480)=1$, Hilbert class field of $\mathbb{Q}(\sqrt{229})$) gives $\delta_{E_s}=\sqrt{229}\,\delta_{K(\zeta_{q_1})}$, $\{2,3\}$-smooth Klingen–Siegel integer $w_2\zeta_{H_{229}^+}(-1)=20{,}736$, Heath-Brown `MeanSq/Diag ∈ [0.396, 0.541]`, and isolates the single $\psi_{229}$ Shapiro summand in `OddSha` | `audit_grh_lean_803.py`, `hardened_artin_clocks_lab.py` |
 
 ---
 
@@ -51,6 +52,8 @@ Run any (or all) of the eight self-contained verification laboratories:
 | `python3 frontier_threads_lab.py` | *(console audit)* | Klingen–Siegel $w_2(H_{148}^+)\zeta_{H_{148}^+}(-1)=320$ & bilinear Positivity–Trace audit mod `43` |
 | `python3 cyclotomic_bypass_and_tier1_lab.py` | `cyclotomic_bypass_and_tier1.png` | Heath-Brown $GL_2$ quadratic large sieve (`MeanSq/Diag ∈ [0.72, 1.28]`), entire $F_5(X)$ mod `43`, non-diagonal $Q_5^{(z)}$ |
 | `python3 hyperbolic_unit_phs_lab.py` | `hyperbolic_unit_phs_e8.png` | Witness unit $v = u_2/u_3$, $A_2$ hexagonal unit lattice (`4.44e-16`), $H_{\mathrm{PHS}}(L_p)$ ($p=3,5,7$), $E_8$ split, `TwistedLattice.conjAut` |
+| `python3 hardened_artin_clocks_lab.py` | `hardened_artin_clocks.png` | $X = 10^8$ clock hardening (`22/22` zeros), 6-field $S_3$ benchmark, $H_{229}^+$ (`w_2 ζ(-1) = 20,736`, HB `[0.396, 0.541]`), Route-B injected zeros, $p=5,7$ clocks |
+| `python3 audit_grh_lean_803.py <path>` | *(console audit)* | Exhaustive 803-file (477,124-line) static dependency audit of `lsernau/grh-lean` (`grh/src/`) confirming zero Wall 3 |
 
 ### Compiling the Preprint
 
@@ -59,11 +62,14 @@ pdflatex base_clock_spectra_grh.tex
 pdflatex base_clock_spectra_grh.tex
 ```
 
-The manuscript compiles with **0 warnings, 0 overfulls, 0 underfulls, and 0 errors** (32 pages).
+The manuscript compiles with **0 warnings, 0 overfulls, 0 underfulls, and 0 errors** (33 pages).
 
 ---
 
 ## Visual Highlights
+
+### Hardened $X = 10^8$ Base-2 Clock, 6-Field $S_3$ Benchmark, $H_{229}^+$, & Route-B Off-Line Zero Injection
+![Hardened Artin clocks and H_229+ benchmark](hardened_artin_clocks.png)
 
 ### Cyclotomic $\zeta_q$-Bypass & Tier-1 $GL_2$ Large-Sieve Closure
 ![Cyclotomic bypass and Tier-1 closure](cyclotomic_bypass_and_tier1.png)
