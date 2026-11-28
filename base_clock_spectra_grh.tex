@@ -1,0 +1,1094 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=0.95in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+% Theorem environments
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{counterexample}[theorem]{Counterexample}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Custom macros
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ImPart}{\operatorname{Im}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\meas}{\operatorname{meas}}
+\newcommand{\1}{\mathbf{1}}
+
+% Running header
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{Base-Clock Spectra, Positivity, and the Abelian--Non-Abelian Frontier of GRH}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\bfseries Base-Clock Spectra, Positivity Criteria, and the Abelian--Non-Abelian Frontier of the Generalized Riemann Hypothesis}
+\author{Texture}
+\date{November 28, 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+\vspace*{-1em}
+
+\begin{abstract}
+We present a self-contained analytical, structural, and computational study connecting spectral reformulations of critical-line confinement, base-$b$ repeating-decimal period spectra for Artin $L$-functions, and the November 2026 Lean~4 proof of the Generalized Riemann Hypothesis for Dirichlet $L$-functions (\texttt{lsernau/grh-lean}). Starting from the gap between functional-equation symmetry and critical-line confinement---sharpened by the Davenport--Heilbronn obstruction and Voronin universality---we establish exact spectral equivalences (Li's criterion, Weil positivity, a rigorous zero-slack sharpness proof for Weil's functional, and an antisymmetric dipole phase-detector proposition) and explain why the November 2026 Dirichlet GRH proof bypasses sum-of-squares positivity by targeting an $\varepsilon$-slack one-sided prime-remainder ceiling via Landau's criterion.
+
+Repackaging Kummer theory and Artin induction into a base-$2$ digit-clock framework, we show that the repeating-decimal period $\tau_2(\ell) = \ord_\ell(2)$ determines every unramified Frobenius trace of the $(p-1)$-dimensional Artin representation $\rho_p$ attached to $\Q(2^{1/p})/\Q$, identifying $L(s,\rho_p) = L(s,\psi_p/\Q(\zeta_p))$ and factoring Artin's primitive root indicator directly in terms of clock scores. This ``counting-to-$p$'' ladder straddles the exact boundary of current theorems: $p = 2$ ($\chi_8$) is proved, whereas $p = 3$ ($L(s,\eta(6z)\eta(18z)) = L(s,\psi_3/\Q(\sqrt{-3}))$) is the first open target. Auditing the Lean~4 formalization \texttt{lsernau/grh-lean} module by module, we establish a sharp \textbf{Two-Wall Hierarchy}: (i) \textbf{Wall~1 (CM-Field Obstruction)}: a finite Galois extension $L/\Q$ embeds into a CM field if and only if complex conjugation is central in $\Gal(L/\Q)$, which excludes $L_p = \Q(\zeta_p, 2^{1/p})$ ($p \ge 3$) and every anticyclotomic Hecke character of order $\ge 3$; and (ii) \textbf{Wall~2 (Kronecker--Weber \texttt{OddSha} Obstruction)}: even for totally real solvable non-abelian fields $H^+$ ($S_3$ of discriminant $+148$ and $D_4$ over $\Q(\sqrt{5})$) where five Layer-2 mechanisms---including a non-abelian left-action partner congruence and conjugacy-invariant trivial-class selection---clear Wall~1 cleanly, \texttt{OddSha.lean} demands $E \subset \Q(\mu_N)$ ($E/\Q$ abelian). Isolating the seven minimal geometric axioms (G1--G7) of Theorems~A, B, and~C reveals a \textbf{Triple-Locked Obstruction} for $p = 3$ (signature collapse to $(2,2)$, partner-map twist, and supersingular vs.\ ordinary split-prime dichotomy verified on $C_2: y^2 = x^3 + 4$). Pushing past these initial walls yields four sharper structural results: (a) a \textbf{Complete Tier-1 Blueprint} showing that \texttt{TrianglePrimes.lean}, \texttt{StickelbergerSystems.lean}, \texttt{LValueSystems.lean}, \texttt{GlobalSieve.lean}, and \texttt{AttachedRepresentations.lean} are already polymorphic over arbitrary CM fields, while \texttt{OddSha.lean} and \texttt{QuadraticTwist.lean} reduce over totally real $H^+$ to Wiles's Main Conjecture, Deligne--Ribet integrality, and Heath-Brown's quadratic large sieve; (b) a \textbf{Cyclotomic $\zeta_q$-Bypass} ($q \ge 5$) producing an entire order-$2$ product $F_5(X)$ over an abelian CM field that shatters Locks~2 and~3 $p$-adically while eliminating the $+\frac{1}{2}a\log a$ meromorphic Cauchy loss; (c) a \textbf{Universal Compact-Group Torus Obstruction} and $E_8$ real-form split proving that no compact reductive group $G/\Q$ can host $L_3$ with $\rho(c)=-I$; and (d) an explicit \textbf{Hyperbolic Unit Collapse} witness $v = u_2/u_3 \in U(1)_{L_3/K_3}(\mathcal{O}_{K_3})$ together with an exact PHS $A_{p-1}$-block decomposition ($H_{\mathrm{PHS}}(L_p) = \bigoplus_{k=0}^{p-1} p\cdot 2^{2k/p}(pI_{p-1}-J_{p-1})$), crystallizing an \textbf{Algebraic--Analytic--Arakelov Trilemma} for $p=3$. Conversely, we prove that the top-level Landau half-plane reduction (\texttt{Criterion.lean}) generalizes cleanly to $\zeta_{\Q(2^{1/3})}(s) = \zeta(s)L(s,\eta(6z)\eta(18z))$ with exact pole cancellation and zero ramified error. Eight reproducible Python laboratories validate all claims, including $9{,}590$-prime modular confirmation, $13$-digit Weil verification and missing-prime floor breaks, exact $B[2]\times B[3]$ interlocking clock reconstruction ($1.17\times 10^{-14}$), Tier-1 bounded remainders, Heath-Brown quadratic twist mean squares, and even Maass spectra for $H_{148}^+$ and $H_{D_4}^+$, exhaustive $S_3$ / $C_2$ verification of the $p = 3$ CM wall, $\mathbb{F}_{43}$ verification of $F_5(X)$, and machine-precision verification of the PHS $A_{p-1}$ spectrum ($p=3,5,7$) and hyperbolic unit witness $v$.
+
+\medskip
+\noindent\textbf{2020 Mathematics Subject Classification.} Primary 11M26, 11R42; Secondary 11F27, 11F70, 11G15, 11R18, 11R23, 11R37.\\
+\noindent\textbf{Keywords.} Generalized Riemann Hypothesis; Artin $L$-functions; Dedekind zeta functions; CM fields; definite unitary groups; theta lifts; Arakelov geometry; Kummer extensions; Lean~4 formalization.
+\end{abstract}
+
+{\small
+\setcounter{tocdepth}{2}
+\renewcommand{\baselinestretch}{0.93}\selectfont
+\tableofcontents
+}
+\newpage
+
+% ==============================================================================
+\section{Symmetry, Universality, and the Davenport--Heilbronn Obstruction}
+% ==============================================================================
+
+Let $\zeta(s) = \sum_{n=1}^\infty n^{-s}$ ($\RePart(s) > 1$) denote the Riemann zeta function, and let
+\begin{equation}\label{eq:xi}
+\xi(s) := \frac{1}{2}s(s-1)\pi^{-s/2}\Gamma\!\left(\frac{s}{2}\right)\zeta(s)
+\end{equation}
+be its completed form. Then $\xi$ is entire, satisfies the functional equation $\xi(s) = \xi(1-s)$ together with Schwarz reflection $\overline{\xi(s)} = \xi(\bar{s})$, and is real-valued on the critical line $\RePart(s) = \tfrac{1}{2}$.
+
+A persistent heuristic in modal or wave-based approaches to the Riemann Hypothesis (RH) seeks to force all nontrivial zeros in the critical strip $\cS := \{s \in \C : 0 < \RePart(s) < 1\}$ onto $\RePart(s) = \tfrac{1}{2}$ from two ingredients alone: (i) reflection symmetry about $\RePart(s) = \tfrac{1}{2}$ (phase cancellation along the symmetry axis), and (ii) the $\Q$-linear independence of $\{\log p : p \text{ prime}\}$. Neither suffices.
+
+\begin{proposition}[Symmetry Forces Pairing, Not Confinement]\label{prop:pairing}
+Let $F : \C \to \C$ be an entire function satisfying $F(s) = F(1-s)$ and $\overline{F(s)} = F(\bar{s})$. Then the zero set of $F$ in $\cS$ is invariant under the Klein four-group action $\rho \mapsto \{\rho, \bar{\rho}, 1-\rho, 1-\bar{\rho}\}$, and $F(\tfrac{1}{2}+it) \in \R$ for all $t \in \R$. Neither property precludes quadruples of zeros at $\tfrac{1}{2} \pm \delta \pm it$ with $\delta \in (0, \tfrac{1}{2})$.
+\end{proposition}
+
+\begin{proof}
+For $s = \tfrac{1}{2} + it$, one has $1 - s = \bar{s}$, so $\overline{F(s)} = F(\bar{s}) = F(1-s) = F(s) \in \R$. If $F(\rho) = 0$, the two functional identities immediately yield $F(1-\rho) = F(\bar{\rho}) = F(1-\bar{\rho}) = 0$. Conversely, for any $\delta \in (0,\tfrac{1}{2})$ and $t_0 > 0$, the polynomial $(s - \tfrac{1}{2})^4 - 2(\delta^2 - t_0^2)(s - \tfrac{1}{2})^2 + (\delta^2 + t_0^2)^2$ satisfies both symmetries and vanishes at $\tfrac{1}{2} \pm \delta \pm it_0$.
+\end{proof}
+
+\begin{counterexample}[Davenport--Heilbronn~\cite{DavenportHeilbronn1936}]\label{cex:dh}
+Let $\chi_5$ be the primitive odd Dirichlet character modulo $5$ fixed by $\chi_5(2) = i$, and define
+\begin{equation}\label{eq:dh}
+\kappa := \frac{\sqrt{10 - 2\sqrt{5}} - 2}{\sqrt{5} - 1} \approx 0.284079,
+\qquad
+f_{\mathrm{DH}}(s) := \frac{1 - i\kappa}{2}\,L(s,\chi_5) + \frac{1 + i\kappa}{2}\,L(s,\bar{\chi}_5).
+\end{equation}
+Then $\Lambda_{\mathrm{DH}}(s) := (5/\pi)^{s/2}\Gamma\!\left(\tfrac{s+1}{2}\right)f_{\mathrm{DH}}(s)$ is entire, satisfies $\Lambda_{\mathrm{DH}}(s) = \Lambda_{\mathrm{DH}}(1-s)$, and is real on $\RePart(s) = \tfrac{1}{2}$. Moreover, $f_{\mathrm{DH}}(s) = \sum_{n=1}^\infty c_n n^{-s}$ is a Dirichlet series with fixed real $5$-periodic coefficients $(0, 1, \kappa, -\kappa, -1)$ and frequencies $\log n$. Nevertheless, $f_{\mathrm{DH}}$ has infinitely many zeros in $\RePart(s) > 1$ and off-line zeros inside $\cS$ (including $\rho \approx 0.8085 + 85.6993i$ and near $t \approx 114.2$).
+\end{counterexample}
+
+\begin{proposition}[Phase Independence Yields Universality, Not Rigidity~\cite{Voronin1975,Bagchi1981}]\label{prop:voronin}
+Inside $\cS$, the Dirichlet series $\sum n^{-s}$ diverges, so termwise cancellation arguments do not apply. Moreover, the $\Q$-linear independence of $\{\log p\}$ implies by Kronecker's theorem that $t \mapsto (p^{-it})_p$ is dense on $\T^\infty$, driving Voronin's Universality Theorem~\cite{Voronin1975}: for every compact $K \subset \{s \in \C : \tfrac{1}{2} < \RePart(s) < 1\}$ with connected complement, every $f \in C(K)$ holomorphic and non-vanishing on $K^\circ$, and every $\varepsilon > 0$,
+\begin{equation}\label{eq:voronin}
+\liminf_{T \to \infty} \frac{1}{T}\,\meas\!\left\{t \in [0,T] : \sup_{s \in K} |\zeta(s+it) - f(s)| < \varepsilon\right\} > 0.
+\end{equation}
+By Bagchi's Theorem~\cite{Bagchi1981}, RH is logically equivalent to the self-universality of $\zeta$ on every such $K$ (taking $f = \zeta$).
+\end{proposition}
+
+\begin{remark}[The Davenport--Heilbronn Litmus Test]\label{rem:dh_test}
+Viewed modulo $5$, the pure character $L(s,\chi_5)$ retains an Euler product $\prod_p (1 - \chi_5(p)p^{-s})^{-1}$, whereas the linear combination $f_{\mathrm{DH}}$ destroys multiplicativity. Consequently, the explicit-formula weights $\Lambda(n)$ of $\zeta$ possess three properties absent in $f_{\mathrm{DH}}$: (i) non-negativity ($\Lambda(n) \ge 0$), (ii) support restricted to prime powers, and (iii) local multiplicative factorization over primes. In Section~\ref{sec:onesided_lab} we verify directly that the logarithmic-derivative weights $\Lambda_{\mathrm{DH}}(n)$ of $f_{\mathrm{DH}}$ take nonzero values on composites ($\Lambda_{\mathrm{DH}}(6) \approx +1.9364$), are negative on $31$ of the first $99$ integers $n \in [2,100]$, and violate square-root Chebyshev bounds. \emph{Any candidate proof of critical-line confinement must depend essentially on the Euler product; any argument applying equally to $f_{\mathrm{DH}}$ is necessarily invalid.}
+\end{remark}
+
+% ==============================================================================
+\section{Modal Spectra, Exact Positivity, and the Dipole Phase Detector}
+% ==============================================================================
+
+We now translate the heuristic dichotomy ``pure phase rotation on the line versus growing amplitude off the line'' into two exact criteria---discrete (Li) and continuous (Weil)---prove the zero-slack sharpness of Weil's functional, and formalize the antisymmetric frequency dipole.
+
+\subsection{Unit-Circle Mapping and Li's Criterion}
+
+Map each nontrivial zero $\rho \in \cS$ via the M\"obius transformation $z(\rho) := 1 - \rho^{-1}$. Since
+\begin{equation}\label{eq:mobius}
+|z(\rho)|^2 = \frac{|\rho - 1|^2}{|\rho|^2} = 1 + \frac{1 - 2\RePart(\rho)}{|\rho|^2},
+\end{equation}
+we have $|z(\rho)| = 1 \iff \RePart(\rho) = \tfrac{1}{2}$. By Proposition~\ref{prop:pairing}, every off-line pair $\{\rho, 1-\rho\}$ contains a zero with $\RePart(\rho) < \tfrac{1}{2}$, hence $|z(\rho)| > 1$. For $n \in \Z_{\ge 1}$, define the symmetrically summed Li coefficients
+\begin{equation}\label{eq:li}
+\lambda_n := \sum_{\rho}^* \left(1 - \left(1 - \frac{1}{\rho}\right)^n\right).
+\end{equation}
+
+\begin{theorem}[Li~\cite{Li1997}; Bombieri--Lagarias~\cite{BombieriLagarias1999}]\label{thm:li}
+The Riemann Hypothesis holds if and only if $\lambda_n \ge 0$ for every $n \ge 1$.
+\end{theorem}
+
+An on-line conjugate pair $\tfrac{1}{2} \pm i\gamma$ lies on $|z| = 1$ and contributes $2(1 - \cos(n\theta_\rho)) \ge 0$, whereas an off-line quadruple includes a pair with $|z| > 1$, contributing $2 - 2|z|^n\cos(n\theta)$ and inevitably driving $\lambda_n < 0$. Numerically, injecting a hypothetical pair at $\sigma = \tfrac{1}{2} \pm 0.05$, $t \approx 14.13$ alongside the first $1000$ true zeros first forces $\lambda_n < 0$ at $n = 45{,}732$. Bombieri and Lagarias~\cite{BombieriLagarias1999} express $\lambda_n = S_{\mathrm{arch}}(n) - S_{\mathrm{prime}}(n)$ directly from the primes, where $S_{\mathrm{arch}}(n) \sim \tfrac{n}{2}\log n$.
+
+\subsection{The Prime Signal \texorpdfstring{$E(u)$}{E(u)} and Weil's Positivity Criterion}
+
+In logarithmic coordinates $u = \log x$, define the normalized Chebyshev error signal
+\begin{equation}\label{eq:Eu}
+E(u) := e^{-u/2}\big(\psi(e^u) - e^u\big), \qquad \psi(x) := \sum_{n \le x}\Lambda(n).
+\end{equation}
+By the von Mangoldt explicit formula,
+\begin{equation}\label{eq:explicit_E}
+E(u) = -\sum_{\rho}\frac{e^{(\rho - 1/2)u}}{\rho} - e^{-u/2}\log(2\pi) - \frac{1}{2}e^{-u/2}\log(1 - e^{-2u}).
+\end{equation}
+On-line zeros contribute stationary oscillations $\cos(\gamma u)$, whereas an off-line zero with $\beta > \tfrac{1}{2}$ injects a growing mode $e^{(\beta - 1/2)u}\cos(\gamma u)$.
+
+Let $\cA$ denote the class of real-valued, even functions $f \in \cS(\R)$ whose Fourier transform $\widehat{f}(r) := \int_\R f(u)e^{iru}\,du$ extends holomorphically to a horizontal strip $|\ImPart(r)| \le \tfrac{1}{2} + \delta_0$ ($\delta_0 > 0$) with rapid decay as $|\RePart(r)| \to \infty$. Set $g := f * f$ and $h(r) := \widehat{f}(r)^2 = \int_\R g(u)e^{iru}\,du$. Define the Weil quadratic functional
+\begin{equation}\label{eq:weil_W}
+\begin{split}
+W(h) :=\; &\underbrace{h\!\left(\frac{i}{2}\right) + h\!\left(-\frac{i}{2}\right)}_{\text{pole (unity)}}
+\underbrace{- g(0)\log\pi + \frac{1}{2\pi}\int_{-\infty}^\infty h(r)\RePart\psi_{\Gamma}\!\left(\frac{1}{4} + \frac{ir}{2}\right)dr}_{\text{archimedean (place }\infty\text{)}} \\
+&\quad - \underbrace{2\sum_{n\ge 2}\frac{\Lambda(n)}{\sqrt{n}}\,g(\log n)}_{\text{prime pull } P(g)},
+\end{split}
+\end{equation}
+where $\psi_{\Gamma} = \Gamma'/\Gamma$ is the digamma function.
+
+\begin{theorem}[Weil~\cite{Weil1952}]\label{thm:weil}
+Writing nontrivial zeros as $\rho = \tfrac{1}{2} + i\gamma_\rho$ ($\gamma_\rho \in \C$), the explicit formula yields $W(h) = \sum_\rho h(\gamma_\rho)$. Consequently, RH holds if and only if $W(h) \ge 0$ for every $f \in \cA$, i.e.,
+\begin{equation}\label{eq:weil_ineq}
+2\sum_{n\ge 2}\frac{\Lambda(n)}{\sqrt{n}}\,g(\log n)
+\;\le\;
+h\!\left(\frac{i}{2}\right) + h\!\left(-\frac{i}{2}\right) - g(0)\log\pi + \frac{1}{2\pi}\int_{-\infty}^\infty h(r)\RePart\psi_{\Gamma}\!\left(\frac{1}{4}+\frac{ir}{2}\right)dr.
+\end{equation}
+\end{theorem}
+
+\subsection{Zero-Slack Sharpness and the Failure of Pure Uncertainty Bounds}
+
+\begin{proposition}[Zero-Slack Sharpness of $W$]\label{prop:sharp}
+Write $W(h) = A(h) - P(g)$, where $A(h)$ denotes the pole and archimedean terms of \eqref{eq:weil_W}. Fix $t_0 = 10$, and for $\sigma \in (0, 1)$ define $f_\sigma \in \cA$ via
+\begin{equation}\label{eq:gap_probe}
+\widehat{f}_\sigma(r) := e^{-(r - t_0)^2/(2\sigma^2)} + e^{-(r + t_0)^2/(2\sigma^2)},
+\qquad
+h_\sigma(r) := \widehat{f}_\sigma(r)^2,
+\qquad
+g_\sigma := f_\sigma * f_\sigma.
+\end{equation}
+Then unconditionally $A(h_\sigma) = \frac{c_0}{\sqrt{\pi}}\,\sigma + O(\sigma^3) > 0$ as $\sigma \to 0^+$, where $c_0 := \RePart\psi_{\Gamma}(\tfrac{1}{4} + 5i) - \log\pi \approx 0.4643 > 0$, while $|W(h_\sigma)| = O(e^{-16/\sigma^2})$. Consequently,
+\begin{equation}\label{eq:sharp_ratio}
+\lim_{\sigma \to 0^+} \frac{P(g_\sigma)}{A(h_\sigma)} = 1,
+\end{equation}
+and under RH (so that $W(h) \ge 0$ for all $f \in \cA$), $\sup\{P(g)/A(h) : f \in \cA,\, A(h) > 0\} = 1$.
+\end{proposition}
+
+\begin{proof}
+Expanding $h_\sigma$ gives $h_\sigma(r) = e^{-(r-t_0)^2/\sigma^2} + e^{-(r+t_0)^2/\sigma^2} + 2e^{-(r^2 + t_0^2)/\sigma^2}$. At $r = \pm i/2$, $\RePart((r \mp t_0)^2) = \RePart(r^2 + t_0^2) = \tfrac{399}{4}$, so the pole term is $O(e^{-99/\sigma^2})$. Fourier inversion gives
+\[
+g_\sigma(0) = \frac{1}{2\pi}\int_{-\infty}^\infty h_\sigma(r)\,dr
+= \frac{\sigma}{\sqrt{\pi}}\big(1 + e^{-100/\sigma^2}\big).
+\]
+Setting $\phi(r) := \RePart\psi_{\Gamma}(\tfrac{1}{4} + \tfrac{ir}{2})$ (even, smooth, $|\phi(r)| \ll \log(|r|+2)$) and substituting $r = \pm t_0 + \sigma u$ with Taylor expansion $\phi(t_0 + \sigma u) = \phi(t_0) + \phi'(t_0)\sigma u + O(\sigma^2 u^2)$ yields
+\[
+\frac{1}{2\pi}\int_{-\infty}^\infty h_\sigma(r)\phi(r)\,dr
+= \frac{\sigma}{\sqrt{\pi}}\,\phi(t_0) + O(\sigma^3),
+\]
+so $A(h_\sigma) = \frac{c_0}{\sqrt{\pi}}\sigma + O(\sigma^3)$ with $c_0 = \phi(10) - \log\pi \approx 1.6090 - 1.1447 = 0.4643 > 0$.
+
+Unconditionally, every nontrivial zero $\rho = \tfrac{1}{2} + i\gamma_\rho$ ($\gamma_\rho = t + i\eta$) satisfies $|\eta| < \tfrac{1}{2}$ and $|t| > 14.13$, whence $(|t|-10)^2 - \eta^2 \ge 16 + \tfrac{1}{2}(|t|-14)^2$. Together with $N(T+1) - N(T) = O(\log(|T|+2))$, this gives $|W(h_\sigma)| = |\sum_\rho h_\sigma(\gamma_\rho)| \ll e^{-16/\sigma^2}$. Dividing by $A(h_\sigma) \asymp \sigma$ yields $|1 - P(g_\sigma)/A(h_\sigma)| \ll \sigma^{-1}e^{-16/\sigma^2} \to 0$, proving \eqref{eq:sharp_ratio}. Under RH, $P(g)/A(h) \le 1$ whenever $A(h) > 0$, whence $\sup_{A(h)>0} P(g)/A(h) = 1$.
+\end{proof}
+
+\begin{proposition}[Insufficiency of Pure Uncertainty Inequalities]\label{prop:uncertainty}
+Any bound derived solely from a Fourier uncertainty principle $\Delta u \cdot \Delta r \ge \tfrac{1}{2}$ constrains only the test pair $(g,h)$ and is invariant under replacing $\Lambda(n)$ by arbitrary real weights. By Remark~\ref{rem:dh_test}, no such inequality can imply \eqref{eq:weil_ineq}.
+\end{proposition}
+
+\subsection{The Dipole Phase-Detector Proposition}
+
+\begin{proposition}[Dipole Phase Detection of Off-Line Zeros]\label{prop:dipole}
+For $t_0 > 0$ and $\sigma > 0$, define the even entire function
+\begin{equation}\label{eq:dipole}
+\widehat{f}_{t_0,\sigma}(r) := (r - t_0)\,e^{-(r-t_0)^2/(2\sigma^2)} - (r + t_0)\,e^{-(r+t_0)^2/(2\sigma^2)},
+\qquad
+h_{t_0,\sigma}(r) := \widehat{f}_{t_0,\sigma}(r)^2.
+\end{equation}
+Then $f_{t_0,\sigma} \in \cA$. Suppose an $L$-function $L(s)$ with Weil functional $W_L(h) = \sum_\rho h(\gamma_\rho)$ possesses a nontrivial off-line zero $\rho_0 = \tfrac{1}{2} + \delta + it_0$ ($\delta \in (0,\tfrac{1}{2})$, $t_0 > 0$) satisfying the local dominance condition
+\begin{equation}\label{eq:local_dom}
+\eta^2 - (|t| - t_0)^2 < \delta^2
+\end{equation}
+for every nontrivial zero $\rho = \tfrac{1}{2} + \eta + it$ with $t \neq \pm t_0$ (which holds in particular for any isolated off-line quadruple). Then
+\begin{equation}\label{eq:dipole_blowup}
+W_L(h_{t_0,\sigma}) \le -4\delta^2 e^{\delta^2/\sigma^2}\big(1 + o(1)\big) \longrightarrow -\infty \qquad (\sigma \to 0^+).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+At $r = t_0 + i\delta$, $(r - t_0)^2 = -\delta^2$ and $\RePart((r+t_0)^2) = 4t_0^2 - \delta^2$, giving $\widehat{f}_{t_0,\sigma}(t_0 + i\delta) = i\delta e^{+\delta^2/(2\sigma^2)}(1 + O(\tfrac{t_0}{\delta}e^{-2t_0^2/\sigma^2}))$. Squaring turns the purely imaginary leading term negative: $h_{t_0,\sigma}(\pm t_0 \pm i\delta) = -\delta^2 e^{+\delta^2/\sigma^2}(1+o(1))$, so the quadruple $\{\rho_0, \bar{\rho}_0, 1-\rho_0, 1-\bar{\rho}_0\}$ contributes $-4\delta^2 e^{\delta^2/\sigma^2}(1+o(1))$. Any on-line zero at $\gamma = \pm t_0$ contributes $4t_0^2 e^{-4t_0^2/\sigma^2} \to 0$. Partitioning all remaining zeros ($t \neq \pm t_0$) into the finite set $S_1 = \{||t|-t_0| \le 1\}$---where \eqref{eq:local_dom} gives $\eta^2 - (|t|-t_0)^2 \le \delta^2 - \kappa$ for some $\kappa > 0$, hence $O(e^{(\delta^2-\kappa)/\sigma^2})$---and the tail $S_2 = \{||t|-t_0| > 1\}$---where $|\eta| < \tfrac{1}{2}$ gives $\eta^2 - (|t|-t_0)^2 \le -\tfrac{3}{4}(|t|-t_0)^2$, hence $O(e^{-3/(4\sigma^2)})$ by $N(T+1)-N(T) = O(\log(|T|+2))$---yields \eqref{eq:dipole_blowup}.
+\end{proof}
+
+Thus $h_{t_0,\sigma}$ functions as a \emph{phase-sensitive detector}: it vanishes to second order at real on-line zeros near $t_0$ while mapping the imaginary displacement $i\delta$ of an off-line zero into a negatively signed square amplified by $e^{\delta^2/\sigma^2}$. In Section~\ref{sec:open_weil} we apply this dipole directly to the open non-abelian $L$-function $L(s, \eta(6z)\eta(18z))$.
+
+% ==============================================================================
+\section{Adelic Local Views: ``Every Prime Is Unity'' and the Missing Clock at \texorpdfstring{$\infty$}{Infinity}}
+% ==============================================================================
+
+Viewing $\Z$ simultaneously across all prime moduli $p$ and the archimedean metric yields the adele ring $\A_\Q = \R \times \prod'_p \Q_p$. The informal intuition that ``every prime is unity'' admits two precise algebraic statements.
+
+\begin{proposition}[Local Unit Principle and Global Product Formula]\label{prop:unity}
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Local:} For distinct primes $p \neq q$, one has $q \in \Z_p^\times$ and $|q|_p = 1$. Inside $\Q_p$, $p$ is the sole prime and every other prime collapses into a unit.
+\item \emph{Global:} For every $x \in \Q^\times$, $\prod_{v \in \{\infty\} \cup \cP} |x|_v = 1$. In particular, every prime $p$ has global adelic modulus $|p|_\infty \cdot |p|_p \cdot \prod_{q \neq p} |p|_q = p \cdot p^{-1} \cdot 1 = 1$.
+\end{enumerate}
+\end{proposition}
+
+In Tate's thesis~\cite{Tate1950}, each prime $p$ contributes a local Euler factor $(1 - p^{-s})^{-1}$ that is strictly periodic in $s$ with period $2\pi i / \log p$, whereas the real place $\infty$ contributes $\pi^{-s/2}\Gamma(s/2)$, which is \emph{aperiodic}. Poisson summation on $\A_\Q$, coupled with the product formula on the idele class group $C_\Q = \A_\Q^\times / \Q^\times$, assembles the local Fourier dualities into $\xi(s) = \xi(1-s)$.
+
+Over a smooth projective curve $C/\F_q$, every closed point has norm a power of $q$: all local scales are integer multiples of $\log q$, there is no aperiodic place $\infty$, and the geometric Frobenius acts as a single ``unity operator'' on \'etale cohomology, enabling the Weil~\cite{Weil1948} and Deligne~\cite{Deligne1974} proofs of RH. Over $\Q$, the incommensurate scales $\log p$ and the missing periodic orbit at $\infty$ form the classical obstruction pursued by Connes' noncommutative geometry program, Deninger's conjectural cohomology, and unfinished trace-formula drafts (such as Masullo's Sobolev-space draft \emph{The Music of the Primes}, which remains incomplete with $\sim 67$ placeholders and unproved global trace chapters).
+
+% ==============================================================================
+\section{Bypassing Sum-of-Squares Positivity: The November 2026 Lean Proof of Dirichlet GRH}
+% ==============================================================================
+
+Proposition~\ref{prop:sharp} shows that one cannot prove Weil positivity \eqref{eq:weil_ineq} directly by a fixed-margin estimate of $P(g)$ against $A(h)$: attacking $W(h) \ge 0$ head-on demands an exact identity such as a sum-of-squares decomposition or a self-adjoint operator. The November 2026 machine-verified proof of RH and Dirichlet GRH bypasses sum-of-squares positivity altogether by targeting a different equivalent formulation---a \emph{one-sided prime-remainder ceiling} for every $\varepsilon > 0$---from which Weil positivity follows automatically as a corollary.
+
+\begin{theorem}[Alp\"oge--Claude~\cite{Alpoge2026}; Sernau et al.~\cite{Sernau2026}]\label{thm:grh2026}
+For every modulus $N \ge 1$, every Dirichlet character $\chi : (\Z/N\Z)^\times \to \C^\times$, and every $s \in \C$ with $0 < \RePart(s) < 1$ and $L(s,\chi) = 0$, one has $\RePart(s) = \tfrac{1}{2}$.
+\end{theorem}
+
+\begin{remark}[Formal Verification Status and Citations as of November 28, 2026]\label{rem:status}
+The original announcement and formalization by Levent Alp\"oge with Claude~\cite{Alpoge2026} (released November 20, 2026; reported as $175{,}187$ files and $\sim 17\text{M}$ lines in~\cite{Rubinstein2026,Hertaspace2026}) and the shortened Lean~4 rewriting by Luke Sernau and colleagues at Anthropic~\cite{Sernau2026} (released November 25, 2026; $\sim 76\text{k}$ lines in \texttt{grh-compact/} and $\sim 300\text{k}$ lines in \texttt{grh/}) formalize five theorems against Mathlib's \texttt{RiemannHypothesis} and \texttt{DirichletCharacter.LFunction} (\texttt{src/Statements.lean}), depending solely on Lean's three standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+
+Independent verification reports have been posted by Michael Rubinstein (University of Waterloo)~\cite{Rubinstein2026}, Andrew Sutherland (MIT; summarized in~\cite{Rubinstein2026} and cross-checked in~\cite{Infatoshi2026}), and community volunteers~\cite{Hertaspace2026,Infatoshi2026}, while a community cleanup repository is maintained at~\cite{LeanCommunityRH2026}. Rubinstein~\cite{Rubinstein2026} reports that all $794$ modules of \texttt{grh-compact/} compile, pass kernel replay, and pass \texttt{lake comparator -{}-paranoid} across six kernels (Lean's default and paranoid kernels, \texttt{nanoda}, \texttt{lean4lean}, \texttt{con-leche}, and \texttt{con-ron}). No mathematician has yet read the entire formal proof through and no peer-reviewed paper exists; Rubinstein's 45-page study guide~\cite{Rubinstein2026} and \texttt{GUIDE.md} in~\cite{Sernau2026} outline the reduction to Theorems~A, B, and~C (definite unitary group theta derivatives over abelian CM cyclotomic fields, Behrend sparse sets, covolume lower bounds, and Landau's criterion).
+\end{remark}
+
+\subsection{Architecture of the Top-Level Reduction (\texttt{OneSidedBound.lean})}
+
+In \texttt{lsernau/grh-lean}~\cite{Sernau2026}, the top-level proof of \texttt{New.grh} proceeds in five steps:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Contradiction hypothesis.} Assume $L(\rho,\chi) = 0$ for some $\chi \bmod q$ and $\RePart(\rho) > \tfrac{1}{2}$. Choose $\beta \in (\tfrac{1}{2}, \RePart(\rho))$ and set $\varepsilon := \beta - \tfrac{1}{2} > 0$.
+\item \textbf{Modulus enlargement.} Induce $\chi$ to $\chi_{q_0}$ modulo $q_0 := 18480\,q$ and set $d_0 := q_0/2 - 1$, so $\gcd(d_0, q_0) = 1$ and $d_0 \equiv 7 \pmod 8$.
+\item \textbf{One-sided prime-remainder ceiling.} For every prime $d \equiv d_0 \pmod{q_0}$ (setting $K = \Q(\sqrt{-d})$ and $\chi_K = (\frac{-d}{\cdot})$), define
+\begin{equation}\label{eq:primeRemainder}
+R_{d,q_0}(x) := \sum_{\substack{n \le x \\ n \equiv 1 \pmod{q_0}}} \Lambda(n)\big(1 - \chi_K(n)\big)\left(\frac{1}{n} - \frac{1}{x}\right) - \frac{\log x}{\varphi(q_0)} - c_{d,q_0},
+\end{equation}
+where $c_{d,q_0}$ cancels the simple pole at $s = 1$ of the Laplace transform of $R_{d,q_0}(e^v)$. Theorems~A, B, and~C (\texttt{MainInequality.lean}) prove the one-sided ceiling
+\begin{equation}\label{eq:onesided}
+R_{d,q_0}(x) \le x^{-1/2 + \varepsilon} \qquad \text{eventually as } x \to \infty.
+\end{equation}
+\item \textbf{Landau conversion (\texttt{Criterion.lean}).} Picking a prime $d \equiv d_0 \pmod{q_0}$ avoiding zeros of $L(s,\psi\chi_K)$ in $\{\RePart(s) \ge \beta,\, |\ImPart(s)| \le |\ImPart(\rho)|\}$ (via \texttt{exists\_entireL\_\allowbreak quadTwist\_\allowbreak ne\_zero}), Landau's lemma (\texttt{IsPolar.landau}) converts \eqref{eq:onesided} into $L(\rho,\chi_{q_0}) \neq 0$.
+\item \textbf{De-induction.} Since $L(s,\chi_{q_0}) = L(s,\chi)\prod_{p \mid 18480,\, p \nmid q}(1 - \chi(p)p^{-s})$, $L(\rho,\chi_{q_0}) \neq 0$ forces $L(\rho,\chi) \neq 0$, a contradiction.
+\end{enumerate}
+
+\begin{remark}[Why No Sum of Squares Is Needed, and the Scope Boundary]\label{rem:noslack}
+Whereas a direct proof of Weil's inequality cannot tolerate fixed multiplicative slack in $P(g)/A(h)$ (Proposition~\ref{prop:sharp}), Landau's criterion converts an $\varepsilon$-slack one-sided ceiling \eqref{eq:onesided} directly into the zero-free half-plane $\RePart(s) > \tfrac{1}{2} + \varepsilon$; intersecting over $\varepsilon > 0$ clears $\RePart(s) > \tfrac{1}{2}$ without constructing a sum-of-squares decomposition. Crucially, however, \texttt{DirichletLZerosOnLine} quantifies strictly over \texttt{DirichletCharacter} $\C$ $N$---i.e., $1$-dimensional abelian ($GL_1/\Q$) Artin representations. It proves neither GRH for non-abelian Artin or $GL_m$ automorphic $L$-functions ($m \ge 2$), nor GRH for Hecke $L$-functions over number fields $F \neq \Q$, nor simplicity of zeros.
+\end{remark}
+
+% ==============================================================================
+\section{Base-\texorpdfstring{$b$}{b} Digit Clocks and the Crossing into Non-Abelian Artin \texorpdfstring{$L$}{L}-Functions}
+% ==============================================================================
+
+Viewing integers through \emph{remainders} $n \bmod b$ produces only abelian Dirichlet characters (now inside Theorem~\ref{thm:grh2026}). Switching to \emph{repeating-decimal periods} in base $b$ immediately crosses into non-abelian Galois theory. The algebraic identities in Sections~5.1--5.2 and~5.4 are standard consequences of Kummer theory and Artin induction, repackaged into a base-$2$ digit-clock framework to interpret the empirical zero recovery of Section~5.3 and the structural audit of Section~6.
+
+\subsection{Digit Clocks and Unramified Frobenius Traces}
+
+\begin{definition}[Base-$b$ Digit Clock]\label{def:clock}
+For an integer base $b \ge 2$ and a prime $\ell \nmid b$, define the \emph{digit-clock period} (the repeating block length of $1/\ell$ in base $b$) and its \emph{residual index} by
+\begin{equation}\label{eq:clock}
+\tau_b(\ell) := \ord_\ell(b) = \min\{k \ge 1 : b^k \equiv 1 \pmod{\ell}\},
+\qquad
+i_b(\ell) := \frac{\ell - 1}{\tau_b(\ell)} = [\F_\ell^\times : \langle b \rangle].
+\end{equation}
+\end{definition}
+
+Fix $b = 2$ and a prime $p$. Let $K_p := \Q(2^{1/p})$ and let $L_p := \Q(\zeta_p, 2^{1/p})$ be its Galois closure, with Galois group
+\begin{equation}\label{eq:galois}
+G_p := \Gal(L_p/\Q) \cong \F_p \rtimes \F_p^\times, \qquad |G_p| = p(p-1).
+\end{equation}
+Since $G_p$ acts $2$-transitively on the $p$ roots of $X^p - 2$, its permutation representation decomposes as $\1 \oplus \rho_p$, where $\rho_p$ is an irreducible Artin representation of dimension $p - 1$.
+
+\begin{proposition}[Clock-Only Repackaging of Unramified Frobenius Traces]\label{prop:clock_traces}
+Let $p$ be a prime and let $\ell \nmid 2p$ be an unramified prime of $L_p/\Q$. For every integer $k \ge 1$, the Frobenius trace $a_p^{(k)}(\ell) := \Tr(\rho_p(\Frob_\ell^k))$ equals $\#\{x \in \F_{\ell^k} : x^p = 2\} - 1$ and is determined exclusively by $\ell$, $k$, and the base-$2$ digit-clock period $\tau_2(\ell)$:
+\begin{equation}\label{eq:clock_rule}
+a_p^{(k)}(\ell) =
+\begin{cases}
+0 & \text{if } p \nmid (\ell^k - 1), \\
+p - 1 & \text{if } p \cdot \tau_2(\ell) \mid (\ell^k - 1), \\
+-1 & \text{if } p \mid (\ell^k - 1) \text{ and } p \cdot \tau_2(\ell) \nmid (\ell^k - 1).
+\end{cases}
+\end{equation}
+Consequently, the entire unramified part of $-\frac{L'}{L}(s,\rho_p) = \sum_{\ell, k \ge 1} a_p^{(k)}(\ell)\,\ell^{-ks}\log\ell$ is a deterministic function of $\{\tau_2(\ell)\}$.
+\end{proposition}
+
+\begin{proof}
+Since $\operatorname{disc}(X^p - 2) = \pm p^p 2^{p-1}$, every prime $\ell \nmid 2p$ is unramified in $L_p/\Q$. The Frobenius power $\Frob_\ell^k$ acts on the $p$ distinct roots of $X^p - 2$ via $\alpha \mapsto \alpha^{\ell^k}$, so its fixed points are precisely the roots in $\F_{\ell^k}$, giving $\Tr(\rho_p(\Frob_\ell^k)) = \#\{x \in \F_{\ell^k} : x^p = 2\} - 1$. Set $M := \ell^k - 1$ and $g := \gcd(p, M)$. Because $\F_{\ell^k}^\times$ is cyclic and $2 \in \F_\ell^\times$ has order $\tau_2(\ell)$ in $\F_{\ell^k}^\times$, $2$ is a $p$-th power in $\F_{\ell^k}^\times$ iff $\tau_2(\ell) \mid (M/g)$, i.e., $g\tau_2(\ell) \mid M$: if $p \nmid M$ then $g = 1$ (unique root, trace $0$); if $p \mid M$ then $g = p$ ($p$ roots if $p\tau_2(\ell) \mid M$, trace $p - 1$; $0$ roots otherwise, trace $-1$).
+\end{proof}
+
+\subsection{Cyclotomic Abelianization via Artin Induction}
+
+\begin{proposition}[Artin Induction Identity for the $p$-Ladder]\label{prop:abelianize}
+Let $N_p := \Gal(L_p/\Q(\zeta_p)) \cong \Z/p\Z$, and let $\psi_p : N_p \to \C^\times$ be any nontrivial $1$-dimensional character. Then $\rho_p \cong \Ind_{N_p}^{G_p}(\psi_p)$, and by Artin induction invariance,
+\begin{equation}\label{eq:artin_ind}
+L(s, \rho_p) = \frac{\zeta_{\Q(2^{1/p})}(s)}{\zeta(s)} = L\!\left(s,\, \psi_p / \Q(\zeta_p)\right).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Evaluating $\chi_{\mathrm{ind}}$ of $\Ind_{N_p}^{G_p}(\psi_p)$ on $G_p = \F_p \rtimes \F_p^\times$: at $(0,1)$, $\chi_{\mathrm{ind}} = p - 1$; at $(a,1)$ ($a \neq 0$), conjugation by $\F_p^\times$ sweeps $N_p \setminus \{1\}$, giving $\sum_{x \neq 1}\psi_p(x) = -1$; at $(a,c)$ ($c \neq 1$), no conjugate lies in $N_p \triangleleft G_p$ ($\chi_{\mathrm{ind}} = 0$), while $x \mapsto cx+a$ has unique fixed point $a(1-c)^{-1}$ (trace $1-1=0$). Thus $\chi_{\mathrm{ind}} = \Tr(\rho_p)$.
+\end{proof}
+
+The ladder $p = 2, 3, 5, 7, \dots$ straddles the exact November 2026 boundary:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \textbf{$p = 2$ (Proved):} $\Q(\zeta_2) = \Q$, $a_2^{(1)}(\ell) = (\frac{2}{\ell}) = \chi_8(\ell)$, and $L(s,\rho_2) = L(s,\chi_8)$ is proved by Theorem~\ref{thm:grh2026} (\texttt{LFunction\_eq\_zero\_re 8 $\chi_8$}).
+\item \textbf{$p = 3$ (First Open Target):} $G_3 \cong S_3$, $\dim\rho_3 = 2$, and $L(s,\rho_3) = L(s, \eta(6z)\eta(18z)) \in S_1(\Gamma_0(108), \chi_{-3})$, equivalently the abelian cubic Hecke $L$-function $L(s, \psi_3 / \Q(\sqrt{-3}))$. \emph{Open.}
+\item \textbf{$p = 5, 7, \dots$ (Open):} Non-abelian $(p-1)$-dimensional Artin $L$-functions over $\Q$, equivalently abelian degree-$p$ Kummer Hecke $L$-functions over $\Q(\zeta_p)$. \emph{Open.}
+\end{itemize}
+
+\subsection{Independent Modular Verification and Multi-Truncation Zero Stabilization}
+
+To eliminate any circularity or small-$X$ artifact in the empirical recovery of $L(s, \rho_3)$ from base-$2$ digit clocks, our verification script \texttt{verify\_clock\_zeros.py} performs three independent checks:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Exact $q$-expansion identity across $9{,}590$ primes:} Expanding $f(z) = \eta(6z)\eta(18z) = \sum_{n=1}^\infty c(n)q^n$ directly via Euler's pentagonal number theorem up to $N = 100{,}000$, we verified $a_3^{(1)}(\ell) = c(\ell)$ from \eqref{eq:clock_rule} for \emph{all $9{,}590$ unramified primes} $5 \le \ell \le 100{,}000$ with \textbf{zero mismatches}.
+\item \textbf{Independent modular zero computation:} Evaluating $\Lambda(s,f) = (\sqrt{108}/2\pi)^s\Gamma(s)L(s,f)$ via incomplete gamma series of $c(n)$ (verifying the modularity identity $f(i/(y\sqrt{108})) = y\,f(iy/\sqrt{108})$ to $1.08 \times 10^{-19}$), we computed all $12$ nontrivial zeros on $\RePart(s) = \tfrac{1}{2}$ in $(0, 16]$:
+\[
+\begin{gathered}
+2.8216,\quad 4.5401,\quad 6.1435,\quad 7.2066,\quad 8.6454,\quad 9.7644, \\
+10.6634,\quad 12.1139,\quad 12.8115,\quad 13.9284,\quad 14.9951,\quad 15.9159.
+\end{gathered}
+\]
+\item \textbf{Multi-truncation clock stabilization:} Forming the smoothed Fourier spectrum $S_X(t) := -\sum_{\ell^k \le X} a_3^{(k)}(\ell)\ell^{-k/2}(\log\ell)\,w(\frac{k\log\ell}{\log X})\cos(tk\log\ell)$ from $\tau_2(\ell)$ alone across four decades $X \in \{10^3, 10^4, 10^5, 10^6\}$ demonstrates clean stabilization onto all $12/12$ true zeros with zero false peaks (Table~\ref{tab:stabilize} and Figure~\ref{fig:clock_verify}). Extending to $X = 2 \times 10^7$ across $p = 2, 3, 5, 7$ reproduces Table~\ref{tab:clocks}.
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{7pt}
+\caption{Multi-truncation stabilization of base-$2$ digit-clock zero recovery for the open non-abelian $L$-function $L(s, \eta(6z)\eta(18z))$ in $(0, 16]$ (12 true zeros), computed from $\tau_2(\ell)$ alone.}
+\label{tab:stabilize}
+\begin{tabular}{@{}rrccc@{}}
+\toprule
+Cutoff $X$ & Nonzero clock terms & Matched / 12 & False peaks & Median error $|\hat{\gamma} - \gamma|$ \\
+\midrule
+$1{,}000$ & $91$ & $5 / 12$ & $2$ & $0.0109$ \\
+$10{,}000$ & $639$ & $\mathbf{12 / 12}$ & $\mathbf{0}$ & $0.0081$ \\
+$100{,}000$ & $4{,}860$ & $\mathbf{12 / 12}$ & $\mathbf{0}$ & $0.0028$ \\
+$1{,}000{,}000$ & $39{,}423$ & $\mathbf{12 / 12}$ & $\mathbf{0}$ & $\mathbf{0.0023}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.96\textwidth]{clock_recovery_verification.png}
+\caption{Independent verification of base-$2$ digit-clock zero recovery for $L(s,\eta(6z)\eta(18z))$. Top: convergence of the clock-only spectrum $S_X(t)$ across $X = 10^3, 10^4, 10^5, 10^6$ onto all $12$ modular-form zeros (dashed red lines). Bottom: per-zero recovery error at $X = 10^6$ (median $0.0023$, range $0.0006$--$0.0062$, zero false peaks).}
+\label{fig:clock_verify}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{5.5pt}
+\caption{Zero recovery across the $p$-ladder $L(s,\rho_p)$ from base-$2$ digit-clock periods $\tau_2(\ell)$ ($\ell < 2 \times 10^7$).}
+\label{tab:clocks}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+$L(s,\rho_p)$ & Status & $T$ & Zeros & Peaks & Matched ($\le 0.15$) & False / Med.\ err. \\
+\midrule
+$p = 2$ ($\chi_8$, $\dim 1$) & \emph{Proved} & $40$ & $19$ & $19$ & $19$ & $0 \;/\; 0.007$ \\
+$p = 3$ ($\eta(6z)\eta(18z)$, $\dim 2$) & \emph{Open} & $30$ & $28$ & $27^*$ & $28$ & $0 \;/\; 0.011$ \\
+$p = 5$ ($\dim 4$) & \emph{Open} & $20$ & $36$ & $27$ & $33$ & $0 \;/\; 0.035$ \\
+$p = 7$ ($\dim 6$) & \emph{Open} & $12$ & $30$ & $14$ & $16$ & $0 \;/\; 0.140$ \\
+\bottomrule
+\end{tabular}
+\par\vspace{3pt}
+{\footnotesize $^*$At $p = 3$, two closely spaced zeros merged into one peak; all $28$ zeros were matched with zero false peaks. Peak merging at $p = 5, 7$ matches the Fourier resolution limit $\pi/\log(2 \times 10^7) \approx 0.187$ against shrinking mean zero spacings ($\approx 0.45$ and $0.30$).}
+\end{table}
+
+\subsection{Algebraic Link to Artin's Primitive Root Conjecture}
+
+\begin{proposition}[Clock-Score Factorization of Artin's Primitive Root Indicator]\label{prop:artin}
+For every odd prime $\ell$, the condition that $2$ is a primitive root modulo $\ell$ (maximal binary period $\tau_2(\ell) = \ell - 1$) satisfies
+\begin{equation}\label{eq:artin_factor}
+\1_{\tau_2(\ell) = \ell - 1} = \prod_{p \mid (\ell - 1)} \left(1 - \frac{a_p^{(1)}(\ell) + 1}{p}\right).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+One has $\tau_2(\ell) = \ell - 1 \iff p \nmid i_2(\ell)$ for every prime $p \mid (\ell - 1)$. By Proposition~\ref{prop:clock_traces} ($k=1$), $a_p^{(1)}(\ell) = p - 1$ if $p \mid i_2(\ell)$ and $-1$ otherwise, so $1 - (a_p^{(1)}(\ell) + 1)/p$ is $0$ when $p \mid i_2(\ell)$ and $1$ otherwise.
+\end{proof}
+
+By Hooley's Theorem~\cite{Hooley1967}, Artin's primitive root conjecture for $b = 2$ follows from GRH for all Kummer fields $L_k = \Q(\zeta_k, 2^{1/k})$ ($k$ squarefree), whose Dedekind zeta functions carry the open non-abelian factors $L(s, \rho_p)$ ($p \ge 3$). Hence Theorem~\ref{thm:grh2026} does not settle Artin's conjecture, with $L(s, \psi_3/\Q(\sqrt{-3})) = L(s, \eta(6z)\eta(18z))$ as the first missing brick.
+
+% ==============================================================================
+\section{Lifting \texttt{lsernau/grh-lean} to \texorpdfstring{$p = 3$}{p = 3}: Structural Audit, the CM-Field Obstruction, and Route-B Reduction}
+% ==============================================================================
+
+Because $L(s, \rho_3) = \zeta_{\Q(2^{1/3})}(s)/\zeta(s) = L(s, \psi_3 / \Q(\sqrt{-3}))$, there are two natural pathways to lift the November 2026 Lean~4 proof \texttt{lsernau/grh-lean}~\cite{Sernau2026} from $p = 2$ to $p = 3$:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Route A (Base-Field Lift $\Q \to \Q(\sqrt{-3})$):} Keep the representation $1$-dimensional ($GL_1$) by working with the cubic Hecke character $\psi_3$ over the class-number-$1$ imaginary quadratic field $F = \Q(\sqrt{-3})$.
+\item \textbf{Route B (Rank-2 / Dedekind Lift over $\Q$):} Remain over base field $\Q$ and work directly with the nonnegative von Mangoldt weights $\Lambda_{\Q(2^{1/3})}(n) = (1 + a_3(n))\log\ell$ of $\zeta_{\Q(2^{1/3})}(s) = \zeta(s)L(s, \rho_3)$.
+\end{itemize}
+To determine which parts of \texttt{lsernau/grh-lean} generalize and where the genuine mathematical bottleneck lies, we audited the primary Lean modules (\texttt{GUIDE.md}, \texttt{OneSidedBound.lean}, \texttt{Criterion.lean}, \texttt{MainInequality.lean}, \texttt{PrimeSums.lean}, and \texttt{FieldsAndPlaces.lean}).
+
+\subsection{Module-by-Module Dependency Audit of \texttt{lsernau/grh-lean}}
+
+The formalization separates cleanly into two layers:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Layer 1 (\texttt{OneSidedBound.lean}, \texttt{Criterion.lean}):} The analytic Landau conversion turning the one-sided ceiling $R_{d,q_0}(x) \le x^{-1/2 + \varepsilon}$ into non-vanishing on $\RePart(s) > \tfrac{1}{2} + \varepsilon$, together with a zero-density existence lemma (\texttt{exists\_entireL\_\allowbreak quadTwist\_\allowbreak ne\_zero}) selecting a prime $d$ avoiding twisted zeros.
+\item \textbf{Layer 2 (CM unitary engine; Theorems~A--C):} The engine in \texttt{FieldsAndPlaces.lean}, \texttt{PrimeSums.lean}, and \texttt{MainInequality.lean} constructs an \emph{abelian CM cyclotomic field} $E = K(\zeta_{q_1})$ over $K = \Q(\sqrt{-d})$, identifies its CM type $\Phi$ with $\Gal(E/K) \cong (\Z/q_1\Z)^\times$, builds Behrend-sparse place sets $\Phi_a \equiv 1 \pmod{q_0}$ and $\Phi_b \equiv -1 \pmod{q_0}$ so that the Frobenius shift \texttt{D.placeOfInt (-n) * $\tau$ $\in \Phi_b$} selects precisely $n \equiv 1 \pmod{q_0}$ (lemma \texttt{mem\_aPlaces\_\allowbreak iff\_of\_mul\_\allowbreak mem\_bPlaces}), and uses theta-function derivatives on definite unitary groups $U(X_j), U(Y_j)$ over $E$ (Theorems~A, B, C) to prove \texttt{star\_inequality}: $m \cdot \text{totalRemainder} \le f a \log^5 b$, which with $m \in [\sqrt{x}, 2\sqrt{x}]$ and $\log b \le 2x^\varepsilon$ gives \eqref{eq:onesided}.
+\end{enumerate}
+
+Table~\ref{tab:audit} summarizes the exact transferability of each module under Routes~A and~B.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Module-by-module structural audit of \texttt{lsernau/grh-lean}~\cite{Sernau2026} for lifting $p = 2 \to p = 3$ ($L(s, \eta(6z)\eta(18z))$).}
+\label{tab:audit}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{3.45cm}
+  >{\raggedright\arraybackslash}p{4.05cm}
+  >{\raggedright\arraybackslash}p{3.70cm}
+  >{\raggedright\arraybackslash}p{3.90cm}@{}}
+\toprule
+Lean Module & Role in Dirichlet GRH ($GL_1/\Q$) & Route A ($\psi_3/\Q(\sqrt{-3})$) & Route B ($\zeta_{\Q(2^{1/3})}$ over $\Q$) \\
+\midrule
+\texttt{OneSidedBound.lean} & Top-level contradiction; $q_0 = 18480q$; $d_0 \equiv 7 \pmod 8$ & Needs ray-class modulus over $\Z[\zeta_3]$ & \textbf{Transfers directly} (Section~\ref{sec:routeB}) \\
+\addlinespace[3pt]
+\texttt{Criterion.lean} & Laplace transform of $R_{d,q}(e^v)$; \texttt{IsPolar.landau}; twist zero avoidance & Needs Hecke $L$-function quadratic-twist zero avoidance over $\Q(\sqrt{-3})$ & \textbf{Transfers cleanly} (Proposition~\ref{prop:routeB}); needs $GL_2$ twist zero avoidance for $L(s,\rho_3\otimes\chi_K)$ \\
+\addlinespace[3pt]
+\texttt{FieldsAndPlaces.lean} & Abelian CM field $E = K(\zeta_{q_1})$; CM type $\Phi \cong (\Z/q_1\Z)^\times$; definite unitary groups $U(X_j)$ & \textbf{HARD BLOCK:} $L_3 = \Q(\zeta_3, 2^{1/3})$ embeds into \emph{no CM field} (Theorem~\ref{thm:cm_obstruction}) & \textbf{HARD BLOCK:} No CM field over $K = \Q(\sqrt{-d})$ splits primes by $\tau_2(\ell)$ (Theorem~\ref{thm:cm_obstruction}) \\
+\addlinespace[3pt]
+\texttt{PrimeSums.lean} & Inert-prime divisibility via \texttt{placeOfInt (-n) * $\tau$}; Behrend $\Phi_a, \Phi_b$ select $n \equiv 1 \pmod{q_0}$ & \textbf{Blocked} by CM obstruction (abelian over $\Q(\sqrt{-3})$, but not CM) & \textbf{DOUBLE BLOCK:} Non-abelian $S_3$ Frobenius is a conjugacy class, not a group shift on $\Phi$ \\
+\addlinespace[3pt]
+\texttt{MainInequality.lean} (Thms.~A, B, C) & Theta derivatives, index/height bounds, covolume $\Rightarrow$ $m \cdot R \le f a \log^5 b$ & Requires non-CM unitary/Shimura replacement & Requires non-CM, non-abelian replacement (e.g.\ $GL_2$/Shimura-type integral forms) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The CM-Field Obstruction Theorem and a Positive Prediction}
+
+Our central structural finding from auditing \texttt{FieldsAndPlaces.lean} and \texttt{PrimeSums.lean} is an exact Galois-theoretic barrier explaining why the definite unitary group CM-field architecture of \texttt{lsernau/grh-lean} (see also the concurrent expositions~\cite{Sutherland2026,Slijepcevic2026,Zhang2026}) cannot absorb $L(s, \eta(6z)\eta(18z))$---or any $L(s, \rho_p)$ with $p \ge 3$---without replacing the CM-field layer. Whereas October 2026 unconditional zero-free half-planes reach $\RePart(s) > 31/32$ for all Dedekind zeta functions~\cite{CuretonThorner2026} and $\RePart(s) > 7/8$ for all unitary Weil and Artin $L$-functions~\cite{Hu2026}, pushing the November 2026 Dirichlet GRH machinery all the way to $\RePart(s) > \tfrac{1}{2}$ bifurcates sharply along the following classical CM-field characterization~\cite{Shimura1971,Dodson1984,CohenOdoni1990,MilneCM}, which here acts as \textbf{Wall~1}.
+
+\begin{theorem}[CM-Field Obstruction (Wall~1); classical characterization~\cite{Shimura1971,CohenOdoni1990,MilneCM}]\label{thm:cm_obstruction}
+Let $L/\Q$ be a finite Galois extension, and let $c \in \Gal(L/\Q)$ denote complex conjugation with respect to a fixed embedding $L \hookrightarrow \C$. Then $L$ embeds into a CM field if and only if $c$ lies in the center $Z(\Gal(L/\Q))$. Consequently, any non-abelian Galois extension $L/\Q$ with $c \notin Z(\Gal(L/\Q))$ cannot be realized inside any field $E$ satisfying the \textup{\texttt{CMType E}} hypothesis of \textup{\texttt{lsernau/grh-lean}}.
+\end{theorem}
+
+\begin{proof}
+$(\Rightarrow)$ Suppose $L \hookrightarrow E$ where $E$ is a CM field (a totally imaginary quadratic extension of a totally real field $E^+$). Let $\tau_E$ be the unique nontrivial automorphism of $E/E^+$. For every embedding $\iota : E \hookrightarrow \C$, the pullback of complex conjugation equals $\tau_E$ independently of $\iota$. Passing to the Galois closure $\tilde{E}/\Q$ of $E$ (the compositum of all conjugates $\sigma(E)$ inside $\C$), every embedding $\tilde{\iota} : \tilde{E} \hookrightarrow \C$ pulls back complex conjugation to the same automorphism $\tilde{c} \in \Gal(\tilde{E}/\Q)$ (since its restriction to each conjugate $\sigma(E)$ is uniquely determined as $\sigma \tau_E \sigma^{-1}$). Hence $\sigma^{-1}\tilde{c}\sigma = \tilde{c}$ for all $\sigma \in \Gal(\tilde{E}/\Q)$, so $\tilde{c} \in Z(\Gal(\tilde{E}/\Q))$. Restricting along the surjection $\Gal(\tilde{E}/\Q) \twoheadrightarrow \Gal(L/\Q)$ sends $\tilde{c} \mapsto c$, proving $c \in Z(\Gal(L/\Q))$.
+
+$(\Leftarrow)$ Suppose $c \in Z(\Gal(L/\Q))$. If $c = 1$, then $L$ is totally real, and $E := L(\sqrt{-1})$ is a CM field containing $L$. If $c \neq 1$, then $c$ is a central involution of $G := \Gal(L/\Q)$, so $L^+ := L^{\langle c \rangle}$ has $[L : L^+] = 2$. For any embedding $\iota : L \hookrightarrow \C$, the induced complex conjugation is a conjugate $\sigma^{-1} c \sigma = c$ ($\sigma \in G$), which fixes $L^+$ pointwise and acts nontrivially on $L$. Thus $L^+$ is totally real and $L$ is totally imaginary, so $L$ itself is a CM field.
+\end{proof}
+
+\begin{corollary}[Kummer $p$-Ladder and Anticyclotomic Obstruction]\label{cor:kummer_block}
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item For every odd prime $p \ge 3$, the splitting field $L_p = \Q(\zeta_p, 2^{1/p})$ embeds into \textbf{no CM field}.
+\item More generally, let $F$ be an imaginary quadratic field and let $\psi$ be an anticyclotomic finite-order Hecke character of $F$ of order $m \ge 3$ (so that complex conjugation $c$ acts on $\Gal(H_\psi/F) \cong \Z/m\Z$ by inversion $c\sigma c^{-1} = \sigma^{-1}$). Then the class field $H_\psi$ embeds into \textbf{no CM field}.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) Write $G_p = \F_p \rtimes \F_p^\times$. If $(a, u) \in Z(G_p)$, commuting with $(1,1)$ gives $(a+u, u) = (a+1, u) \implies u = 1$; commuting $(a,1)$ with $(0,g)$ for a generator $g \in \F_p^\times$ (where $g \neq 1$ since $p \ge 3$) gives $(ga, g) = (a, g) \implies a = 0$. Hence $Z(G_p) = \{1\}$. Since $L_p \not\subset \R$, $c|_{L_p} \neq 1$, so $c|_{L_p} \notin Z(G_p)$, and Theorem~\ref{thm:cm_obstruction} applies.
+
+(2) In $\Gal(H_\psi/\Q) \cong \Z/m\Z \rtimes \langle c \rangle \cong D_{2m}$, a generator $\sigma \in \Gal(H_\psi/F)$ satisfies $c\sigma c^{-1} = \sigma^{-1} \neq \sigma$ because $m \ge 3$. Thus $c \notin Z(\Gal(H_\psi/\Q))$, and Theorem~\ref{thm:cm_obstruction} applies. (For $p = 3$, $\psi_3$ over $\Q(\sqrt{-3})$ is precisely anticyclotomic of order $m = 3$ with $\Gal(L_3/\Q) \cong S_3 \cong D_6$.)
+\end{proof}
+
+\begin{corollary}[Positive Structural Prediction: Totally Real Non-Abelian Dihedral Targets]\label{cor:totally_real}
+Let $F^+$ be a totally real number field (e.g., $F^+ = \Q(\sqrt{5})$ or $\Q(\sqrt{2})$), and let $H^+/F^+$ be any \textbf{totally real} finite abelian extension (even when $H^+/\Q$ is \textbf{non-abelian}, such as a totally real $D_4$ or totally real $S_3$ dihedral extension corresponding to an even weight-$0$ Maass dihedral Artin $L$-function). Then for every $d > 0$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item $c|_{H^+} = 1 \in Z(\Gal(H^+/\Q))$, so $E := H^+(\sqrt{-d})$ \textbf{is a CM field}; and
+\item setting $K^+ := F^+(\sqrt{-d})$ (a CM field), the relative Galois group $\Gal(E/K^+) \cong \Gal(H^+/F^+)$ \textbf{is abelian}.
+\end{enumerate}
+\end{corollary}
+
+Corollary~\ref{cor:totally_real} yields a crisp prediction for extending \texttt{lsernau/grh-lean}: \emph{totally real non-abelian dihedral Artin $L$-functions (even Maass forms, where $E = H^+(\sqrt{-d})$ stays CM and $\Gal(E/K^+)$ stays abelian) evade both the CM-field and abelian Artin-symbol obstructions simultaneously}, making them a strictly more natural first non-abelian target for definite unitary group CM machinery than the odd weight-$1$ cusp form $L(s, \eta(6z)\eta(18z))$.
+
+\subsection{Route-B Landau Half-Plane Reduction for \texorpdfstring{$\zeta_{\Q(2^{1/3})}(s) = \zeta(s)L(s, \eta(6z)\eta(18z))$}{zeta\_Q(2\^{}(1/3))(s)}}\label{sec:routeB}
+
+In sharp contrast to Layer~2, we now prove that Layer~1 (\texttt{Criterion.lean}) generalizes cleanly to the open $p = 3$ $L$-function over base field $\Q$, with exact pole cancellation and \emph{zero} ramified error term.
+
+\begin{proposition}[Route-B Landau Half-Plane Reduction for $L(s, \eta(6z)\eta(18z))$]\label{prop:routeB}
+Let $d \ge 5$ be a prime with $d \equiv 7 \pmod 8$, let $K = \Q(\sqrt{-d})$ with quadratic character $\chi_K = (\frac{-d}{\cdot})$, and define the nonnegative base-$2$ digit-clock weights
+\begin{equation}\label{eq:lambda3}
+\lambda_d^{(3)}(n) := \Lambda_{\Q(2^{1/3})}(n)\big(1 - \chi_K(n)\big) \ge 0,
+\end{equation}
+where $\Lambda_{\Q(2^{1/3})}(\ell^k) = \log\ell$ for $\ell \in \{2, 3\}$ and $\Lambda_{\Q(2^{1/3})}(\ell^k) = (1 + a_3^{(k)}(\ell))\log\ell \in \{0, \log\ell, 3\log\ell\}$ for $\ell \ge 5$ (determined purely by $\tau_2(\ell)$ via \eqref{eq:clock_rule}). Set
+\begin{equation}\label{eq:R3}
+\begin{split}
+R_d^{(3)}(x) &:= \sum_{n \le x} \lambda_d^{(3)}(n)\left(\frac{1}{n} - \frac{1}{x}\right) - \log x - c_d^{(3)}, \\
+c_d^{(3)} &:= \frac{L'}{L}(1,\chi_K) + \frac{L'}{L}(1,\rho_3\otimes\chi_K) - \frac{L'}{L}(1,\rho_3) - \gamma - 1.
+\end{split}
+\end{equation}
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{(Exact Laplace transform and pole cancellation.)} For $\RePart(s) > 1$,
+\begin{equation}\label{eq:Phi3}
+\begin{split}
+\Phi_d^{(3)}(s) &:= \int_0^\infty R_d^{(3)}(e^v)\,e^{(1-s)v}\,dv \\
+&= \frac{1}{s(s-1)}\!\left(-\frac{\zeta'_{\Q(2^{1/3})}}{\zeta_{\Q(2^{1/3})}}(s) + \frac{L'}{L}(s,\chi_K) + \frac{L'}{L}(s,\rho_3\otimes\chi_K)\right) - \frac{1}{(s-1)^2} - \frac{c_d^{(3)}}{s-1},
+\end{split}
+\end{equation}
+with no ramified error term at $\ell \in \{2, 3, d\}$, and both the double pole and simple pole at $s = 1$ cancel identically.
+\item \emph{(One-sided ceiling $\Rightarrow$ zero-free half-plane.)} Fix $\beta \in (\tfrac{1}{2}, 1)$ and $\rho_0 \in \C$ with $\RePart(\rho_0) > \beta$. Suppose there exists a prime $d \ge 5$, $d \equiv 7 \pmod 8$, such that:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1pt]
+\item $L(s, \rho_3 \otimes \chi_K) \neq 0$ for all $s \in (\beta, 1) \cup \{\rho_0\}$; and
+\item $R_d^{(3)}(x) \le C\,x^{\beta - 1}$ for all $x \ge 1$ and some constant $C > 0$.
+\end{enumerate}
+Then $L(\rho_0, \rho_3) \neq 0$ (and $L(s, \rho_3) \neq 0$ on $(\beta, 1)$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) For every integer $n \ge 2$ and $\RePart(s) > 1$, direct integration gives $\int_{\log n}^\infty (\frac{1}{n} - e^{-v})e^{(1-s)v}\,dv = \frac{n^{-s}}{s(s-1)}$, while $\int_0^\infty v e^{(1-s)v}\,dv = (s-1)^{-2}$ and $\int_0^\infty c_d^{(3)} e^{(1-s)v}\,dv = c_d^{(3)}(s-1)^{-1}$. We verify that $\sum_{n \ge 2} \lambda_d^{(3)}(n)n^{-s}$ equals $-\frac{\zeta'_{\Q(2^{1/3})}}{\zeta_{\Q(2^{1/3})}}(s) + \frac{L'}{L}(s,\chi_K) + \frac{L'}{L}(s,\rho_3\otimes\chi_K)$ identically at every prime $\ell$:
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item For $\ell \notin \{2, 3, d\}$: $\Lambda_{\Q(2^{1/3})}(\ell^k) = (1 + a_3^{(k)}(\ell))\log\ell$, and multiplying by $(1 - \chi_K(\ell^k))$ matches the $\ell^k$-coefficient of $-\frac{\zeta'}{\zeta} - \frac{L'}{L}(\cdot,\rho_3) + \frac{L'}{L}(\cdot,\chi_K) + \frac{L'}{L}(\cdot,\rho_3\otimes\chi_K)$.
+\item For $\ell \in \{2, 3\}$: $\ell$ is totally ramified in $\Q(2^{1/3})$, so $\zeta_{\Q(2^{1/3})}$ has local factor $(1-\ell^{-s})^{-1}$ and both $L(s,\rho_3)$ and $L(s,\rho_3\otimes\chi_K)$ (as $\gcd(d,6) = 1$) have local factor $1$. Both sides equal $(1 - \chi_K(\ell^k))\log\ell$.
+\item For $\ell = d$: $\chi_K(d) = 0$, so both twisted $L$-functions have local factor $1$ at $d$, and both sides equal $\Lambda_{\Q(2^{1/3})}(d^k)$.
+\end{itemize}
+Near $s = 1$, using $-\frac{\zeta'}{\zeta}(s) = \frac{1}{s-1} - \gamma + O(s-1)$ and $\frac{1}{s(s-1)} = \frac{1}{s-1} - 1 + O(s-1)$ gives
+\begin{align*}
+&\frac{1}{s(s-1)}\!\left(\frac{1}{s-1} - \gamma - \frac{L'}{L}(1,\rho_3) + \frac{L'}{L}(1,\chi_K) + \frac{L'}{L}(1,\rho_3\otimes\chi_K) + O(s-1)\right) \\
+&\qquad = \frac{1}{(s-1)^2} + \frac{c_d^{(3)}}{s-1} + O(1),
+\end{align*}
+canceling both poles at $s = 1$ identically.
+
+(2) By assumption (ii), $g(v) := C e^{(\beta - 1)v} - R_d^{(3)}(e^v) \ge 0$ for all $v \ge 0$. Its Laplace transform for $\RePart(s) > 1$ is
+\[
+\Psi(s) := \int_0^\infty g(v)\,e^{(1-s)v}\,dv = \frac{C}{s - \beta} - \Phi_d^{(3)}(s).
+\]
+By Theorem~\ref{thm:grh2026} (\texttt{lsernau/grh-lean}), both $\zeta(s)$ and $L(s, \chi_K)$ are already proved to be non-vanishing on $\RePart(s) > \tfrac{1}{2}$, and by assumption (i), $L(s, \rho_3 \otimes \chi_K) \neq 0$ on $(\beta, 1)$. Could $L(s, \rho_3)$ vanish at a real point $s_0 \in (\beta, 1)$ of multiplicity $m_0 \ge 1$? Near $s_0$, $-\frac{L'}{L}(s, \rho_3) \sim \frac{-m_0}{s - s_0}$ and $s_0(s_0 - 1) = -s_0(1 - s_0) < 0$, so $\Phi_d^{(3)}(s)$ would have a simple pole at $s_0$ with \emph{positive} residue $+\frac{m_0}{s_0(1-s_0)} > 0$. Consequently $\Psi(s) = \frac{C}{s-\beta} - \Phi_d^{(3)}(s)$ would have a simple pole at $s_0$ with \emph{negative} residue $-\frac{m_0}{s_0(1-s_0)} < 0$, contradicting $\Psi(\sigma) \ge 0$ for all $\sigma > s_0$ (as $g(v) \ge 0$).
+
+Hence $\Psi(s)$ extends holomorphically across the entire real interval $(\beta, \infty)$. By Landau's theorem for Laplace integrals with nonnegative integrand, $\Psi(s)$---and therefore $\Phi_d^{(3)}(s)$---is holomorphic throughout the entire half-plane $\RePart(s) > \beta$. In particular, $\Phi_d^{(3)}(s)$ cannot have a pole at $s = \rho_0$. Since $\zeta(\rho_0) \neq 0$, $L(\rho_0, \chi_K) \neq 0$ (by Theorem~\ref{thm:grh2026}), and $L(\rho_0, \rho_3 \otimes \chi_K) \neq 0$ (by assumption (i)), a zero of $L(s,\rho_3)$ at $\rho_0$ of order $m \ge 1$ would produce an uncanceled simple pole of $\Phi_d^{(3)}(s)$ at $\rho_0$ with residue $-\frac{m}{\rho_0(\rho_0-1)} \neq 0$, a contradiction. Therefore $L(\rho_0, \rho_3) \neq 0$.
+\end{proof}
+
+Proposition~\ref{prop:routeB} pinpoints the exact $p = 2 \to p = 3$ frontier: \emph{Landau's half-plane conversion works identically on the open $p = 3$ base-$2$ clock remainder $R_d^{(3)}(x)$}; the sole hard obstruction is proving the one-sided ceiling $R_d^{(3)}(x) \le C x^{\beta - 1}$ in Layer~2 without an embedding of $L_3$ into a CM field.
+
+\subsection{Empirical One-Sided Ceiling Lab and Davenport--Heilbronn Control}\label{sec:onesided_lab}
+
+Our second laboratory (\texttt{one\_sided\_lab.py}) evaluates the exact \texttt{primeRemainder} \eqref{eq:primeRemainder} from \texttt{lsernau/grh-lean} up to $X = 10^6$ for the smallest eligible prime $d = 23 \equiv 7 \pmod 8$, compares it against the open Route-B clock remainder $R_{23}^{(3)}(x)$ of \eqref{eq:R3}, injects a hypothetical off-line zero of $L(s, \rho_3)$, and runs the Davenport--Heilbronn counterexample $f_{\mathrm{DH}}(s)$ as a failure control (Figure~\ref{fig:onesided_lab}):
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Exact analytic constants verified:} For $q = 1$, exact $c_{23,1} = \frac{L'}{L}(1,\chi_{-23}) - \gamma - 1 = -1.999191$ matches the empirical tail mean $-1.999370$ (diff $1.79 \times 10^{-4}$), with $\sqrt{x}\,R_{23,1}(x) \in [-0.410, +0.370]$. For $q = 8$ (containing $\chi_8$, the $p = 2$ clock character), exact $c_{23,8} = -0.867279$ matches the tail mean $-0.867601$ (diff $3.22 \times 10^{-4}$), giving $\sqrt{x}\,R_{23,8}(x) \in [-0.382, +0.855]$.
+\item \textbf{Open $p = 3$ Route-B remainder obeys the ceiling empirically:} Computing $R_{23}^{(3)}(x)$ purely from base-$2$ digit clocks $\tau_2(\ell)$ yields bounded oscillation $\sqrt{x}\,R_{23}^{(3)}(x) \in [-3.833, +2.816]$ across $x \le 10^6$, consistent with $R_{23}^{(3)}(x) = O(x^{-1/2})$ (and hence the target ceiling $R_{23}^{(3)}(x) \le x^{-1/2+\varepsilon}$). By contrast, injecting a single off-line zero at $\beta = 0.78, \gamma_1 = 2.8216$ adds $\pm 2 x^{0.28}/|\rho(1-\rho)|$, visibly smashing the one-sided ceiling.
+\item \textbf{Davenport--Heilbronn control breaks immediately:} Exact recursive inversion of $-f'_{\mathrm{DH}}/f_{\mathrm{DH}}$ gives composite support ($\Lambda_{\mathrm{DH}}(6) = +1.9364 \neq 0$), $31/99$ negative weights in $[2, 100]$ (violating Landau's nonnegative-weight hypothesis immediately), and a swelling Chebyshev amplitude $\psi_{\mathrm{DH}}(x)/\sqrt{x}$ growing from $\pm 0.8$ to $[-1.914, +2.131]$ by $x = 80{,}000$.
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.96\textwidth]{one_sided_ceiling_lab.png}
+\caption{One-Sided Ceiling Lab (\texttt{one\_sided\_lab.py}, $d = 23 \equiv 7 \pmod 8$, $X_{\max} = 10^6$). Panel~1: exact \texttt{primeRemainder} of \texttt{lsernau/grh-lean} for $q=1$ ($\zeta(s)$, exact $c_{23,1} = -1.999191$) and $q=8$ (covering $\chi_8$, exact $c_{23,8} = -0.867279$), both proved. Panel~2: open Route-B clock remainder $\sqrt{x}\,R_{23}^{(3)}(x)$ for $\zeta_{\Q(2^{1/3})}(s) = \zeta(s)L(s,\eta(6z)\eta(18z))$, remaining bounded in $[-3.83, +2.82]$. Panel~3: off-line zero injection ($\beta = 0.78, \gamma_1 = 2.8216$) visibly breaching the one-sided ceiling along $\pm 2 x^{0.28}/|\rho(1-\rho)|$. Panel~4: Davenport--Heilbronn failure control showing non-prime support ($\Lambda_{\mathrm{DH}}(6) = +1.9364$), $31/99$ negative weights, and growing $\psi_{\mathrm{DH}}(x)/\sqrt{x}$.}
+\label{fig:onesided_lab}
+\end{figure}
+
+% ==============================================================================
+\section{Open-Case Weil Positivity, Missing-Prime Breakdown, and Multi-Base Interlocking Clocks \texorpdfstring{$B[2] \times B[3]$}{B[2] x B[3]}}\label{sec:open_weil}
+% ==============================================================================
+
+Our third laboratory (\texttt{multibase\_dipole\_lab.py}) tests Weil's explicit formula, Proposition~\ref{prop:dipole}'s dipole phase detector, and single-prime Euler-product deletion directly on the unproven $L$-function $L(s, \eta(6z)\eta(18z))$, and then couples two independent digit clocks ($b = 2$ and $b = 3$) simultaneously.
+
+\subsection{Weil Explicit Formula, Dipole Off-Line Detection, and Missing-Prime Floor Break}
+
+For the self-dual weight-$1$ cusp form $L(s, \rho_3) = L(s, \eta(6z)\eta(18z))$ of conductor $N = 108$ and archimedean factor $(2\pi)^{-s}\Gamma(s)$ (with no pole at $s = 1$), Weil's explicit formula for $h = \widehat{f}^2$ ($g = f * f$) reads
+\begin{equation}\label{eq:weil_p3}
+\begin{split}
+W_3(h) = \sum_{\rho} h(\gamma_\rho)
+&= g(0)\log\!\left(\frac{108}{4\pi^2}\right) + \frac{1}{\pi}\int_{-\infty}^\infty h(r)\RePart\psi_{\Gamma}\!\left(\frac{1}{2} + ir\right)dr \\
+&\qquad - 2\sum_{\ell \ge 5,\, k \ge 1} \frac{a_3^{(k)}(\ell)\log\ell}{\ell^{k/2}}\,g(k\log\ell).
+\end{split}
+\end{equation}
+Evaluating the right-hand side from base-$2$ digit clocks $\tau_2(\ell)$ alone ($\ell^k \le 4 \times 10^5$) and comparing against the left-hand side summed over the $22$ independently computed modular zeros in $(0, 25]$ yields Table~\ref{tab:open_weil}:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \textbf{13-digit Weil agreement on an open Artin $L$-function:} For a Gaussian test function centered at $t_0 = 4.5, \sigma = 0.8$, the base-$2$ clock prime side matches the modular zero side to $2.77 \times 10^{-13}$; antisymmetric dipole probes centered at $\gamma_1 = 2.8216$ and $\gamma_2 = 4.5401$ ($\sigma = 0.6$) agree to $5.5 \times 10^{-7}$.
+\item \textbf{Dipole off-line sensitivity on $L(s, \eta(6z)\eta(18z))$:} Replacing $\gamma_1 = 2.8216$ by an injected off-line quadruple at $\tfrac{1}{2} \pm 0.03 \pm i\gamma_1$ flips the dipole functional from $+4.38 \times 10^{-5}$ to $-3.57 \times 10^{-3}$ already at $\sigma = 0.50$, and plunges it to $-0.1966$ at $\sigma = 0.015$ (while the true on-line value vanishes to machine precision), confirming Proposition~\ref{prop:dipole} quantitatively.
+\item \textbf{Missing-prime positivity breakdown:} Deleting a \emph{single} prime from the Euler product immediately breaks the zero-slack Weil positivity floor $W(h) \ge 0$ whenever $a(\ell)\,g(\log\ell) < 0$ (since omitting $\ell$ shifts $W$ by $+2a(\ell)(\log\ell)\ell^{-1/2}g(\log\ell) < 0$):
+  \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item For $\zeta(s)$ at $t_0 = 4.50, \sigma = 0.80$ (inside the $[0, 14.13]$ gap, $\cos(4.50\log 2) = -0.9997$): $W_{\mathrm{full}} = 0.0000000000$ ($< 10^{-10}$), while omitting only $\ell = 2$ drives $W_{\setminus\{2\}} = \mathbf{-0.257001} < 0$.
+  \item For open $L(s, \rho_3)$ at $t_0 = 0.90, \sigma = 0.65$ (inside the $[0, 2.82]$ gap, $\cos(0.90\log 31) = -0.9987$): $W_{\mathrm{full}} = +0.00032014$ (matching $W_{\mathrm{zero}} = +0.00032015$), while omitting only the first split prime $\ell = 31$ ($a_3(31) = +2$) plunges $W_{\setminus\{31\}} = \mathbf{-0.220151} < 0$.
+  \end{itemize}
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Weil explicit formula, dipole off-line detection ($\delta = 0.03$), and single-prime deletion checks on $\zeta(s)$ and the open non-abelian $L$-function $L(s, \eta(6z)\eta(18z))$ ($\ell^k \le 4 \times 10^5$, base-$2$ clocks only).}
+\label{tab:open_weil}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Experiment / Test Function & $W_{\mathrm{prime}}$ (clocks) & $W_{\mathrm{zero}}$ (or control) & Deviation / Effect \\
+\midrule
+$L(s,\rho_3)$ Gaussian ($t_0 = 4.5, \sigma = 0.8$) & $+2.04889932$ & $+2.04889932$ & $|\text{diff}| = 2.77 \times 10^{-13}$ \\
+$L(s,\rho_3)$ Dipole at $\gamma_1$ ($\sigma = 0.6$) & $+0.00161710$ & $+0.00161655$ & $|\text{diff}| = 5.51 \times 10^{-7}$ \\
+$L(s,\rho_3)$ Dipole at $\gamma_2$ ($\sigma = 0.6$) & $+0.00568761$ & $+0.00568804$ & $|\text{diff}| = 4.29 \times 10^{-7}$ \\
+\midrule
+$L(s,\rho_3)$ Dipole $\gamma_1$, $\sigma = 0.500$ ($\delta = 0.03$) & $+4.38 \times 10^{-5}$ (true) & $-3.57 \times 10^{-3}$ (off-line) & Immediate sign flip \\
+$L(s,\rho_3)$ Dipole $\gamma_1$, $\sigma = 0.015$ ($\delta = 0.03$) & $+0.00 \times 10^{0}$ (true) & $-1.97 \times 10^{-1}$ (off-line) & $e^{\delta^2/\sigma^2}$ blow-up \\
+\midrule
+$\zeta(s)$ gap ($t_0 = 4.50, \sigma = 0.80$): omit $\ell = 2$ & $0.0000000000$ (full) & $-0.257001$ (no $\ell=2$) & Positivity broken \\
+$L(s,\rho_3)$ gap ($t_0 = 0.90, \sigma = 0.65$): omit $\ell = 31$ & $+0.00032014$ (full) & $-0.220151$ (no $\ell=31$) & Positivity broken \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Multi-Base Interlocking Clocks \texorpdfstring{$B[2] \times B[3]$}{B[2] x B[3]} for \texorpdfstring{$\Q(2^{1/3}, 3^{1/3})$}{Q(2\^{}(1/3), 3\^{}(1/3))}}
+
+Running two independent digit clocks $\tau_2(\ell) = \ord_\ell(2)$ and $\tau_3(\ell) = \ord_\ell(3)$ simultaneously probes the degree-$9$ non-abelian radical extension $M = \Q(2^{1/3}, 3^{1/3})$, whose Galois closure $L = \Q(\zeta_3, 2^{1/3}, 3^{1/3})$ has Galois group $\Gal(L/\Q) \cong (\F_3 \times \F_3) \rtimes \{\pm 1\}$ of order $18$.
+
+\begin{proposition}[{Interlocking Clock Factorization for $B[2] \times B[3]$}]\label{prop:multibase}
+For $m \in \{2, 3, 6, 12\}$ and any prime $\ell \ge 5$, let $a_m^{(k)}(\ell) := \#\{x \in \F_{\ell^k} : x^3 = m\} - 1$ be the cubic base-$m$ digit-clock score \eqref{eq:clock_rule} computed from $\tau_m(\ell) = \ord_\ell(m)$, corresponding to the $2$-dimensional $S_3$ Artin representation $\rho_3^{(m)}$ of $\Q(m^{1/3})/\Q$ (of conductors $108, 243, 972, 972$ respectively). Then for every prime $\ell \ge 5$ and every $k \ge 1$,
+\begin{equation}\label{eq:interlock_id}
+\big(a_2^{(k)}(\ell) + 1\big)\big(a_3^{(k)}(\ell) + 1\big) - 1
+\;=\;
+a_2^{(k)}(\ell) + a_3^{(k)}(\ell) + a_6^{(k)}(\ell) + a_{12}^{(k)}(\ell),
+\end{equation}
+matching the Dedekind zeta factorization
+\begin{equation}\label{eq:dedekind_23}
+\frac{\zeta_{\Q(2^{1/3}, 3^{1/3})}(s)}{\zeta(s)}
+= L(s, \rho_3^{(2)})\,L(s, \rho_3^{(3)})\,L(s, \rho_3^{(6)})\,L(s, \rho_3^{(12)}).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The subgroup $\langle 2, 3 \rangle \le \Q^\times / (\Q^\times)^3$ is isomorphic to $\F_3^2$ and contains exactly four cyclic subgroups of order $3$, generated by $2$, $3$, $6 = 2 \cdot 3$, and $12 = 2^2 \cdot 3$ (the four pure cubic subfields of $M$). In the degree-$9$ permutation representation of $\Gal(L/\Q)$ on pairs $(x, y)$ with $x^3 = 2$ and $y^3 = 3$, the trace of $\Frob_\ell^k$ is $\#\{x \in \F_{\ell^k} : x^3 = 2\}\cdot\#\{y \in \F_{\ell^k} : y^3 = 3\} = (a_2^{(k)}(\ell)+1)(a_3^{(k)}(\ell)+1)$. On the other hand, the $8$ nontrivial characters of $\F_3^2$ pair under complex conjugation into the four $2$-dimensional irreducible representations $\rho_3^{(2)}, \rho_3^{(3)}, \rho_3^{(6)}, \rho_3^{(12)}$ (each induced from one of the four cyclic quotients of $\F_3^2$). Equating traces yields \eqref{eq:interlock_id} and \eqref{eq:dedekind_23}. (By Dedekind's discriminant formula for pure cubic fields $m = ab^2 \not\equiv \pm 1 \pmod 9$, the conductors equal $|\operatorname{disc}(\Q(m^{1/3}))| = 27(ab)^2 \in \{108, 243, 972, 972\}$.)
+\end{proof}
+
+Computing the joint $B[2] \times B[3]$ clock spectrum directly from $(\tau_2(\ell), \tau_3(\ell))$ up to $X = 4 \times 10^5$ verifies \eqref{eq:interlock_id} identically across every unramified prime and matches the sum of the four individual spectra $S_2 + S_3 + S_6 + S_{12}$ to machine precision ($\max_t |S_{B[2]\times B[3]}(t) - \sum_{m \in \{2,3,6,12\}} S_m(t)| = 1.17 \times 10^{-14}$; Figure~\ref{fig:multibase}). Remarkably, coupling base-$2$ and base-$3$ periods forces the \emph{cross-base} spectra of $\Q(6^{1/3})$ (first zeros $1.56, 2.62, 4.31, 4.82$) and $\Q(12^{1/3})$ (first zeros $1.33, 3.25, 3.52, 5.09$) to emerge automatically, with the lowest zero dropping monotonically as the conductor grows ($108 \to 243 \to 972$).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{multibase_interlocking_clocks.png}
+\caption{Multi-Base Interlocking Digit Clocks $B[2] \times B[3]$ ($X = 4 \times 10^5$). From top to bottom: individual cubic clock spectra for $b = 2$ (conductor $108$, dashed red lines = true modular zeros), $b = 3$ (conductor $243$), interlocking cross-bases $b = 6$ and $b = 12$ (conductor $972$ each), and the joint $B[2] \times B[3]$ spectrum $(a_2+1)(a_3+1)-1$, which equals $S_2 + S_3 + S_6 + S_{12}$ to $1.17 \times 10^{-14}$.}
+\label{fig:multibase}
+\end{figure}
+\clearpage
+
+% ==============================================================================
+\section{Deep Layer-2 Audit: The Two-Wall Hierarchy, Totally Real Non-Abelian Bypass, and Minimal Axioms for \texorpdfstring{$p = 3$}{p = 3}}\label{sec:two_wall}
+% ==============================================================================
+
+To test Corollary~\ref{cor:totally_real}'s positive prediction and isolate the exact minimal geometry needed to break the CM wall for $p = 3$, we inspected the complete Layer-2 source tree of \texttt{lsernau/grh-lean}: \path{FieldsAndPlaces.lean}, \path{FrobeniusCongruence.lean}, \path{ThetaProducts.lean}, \path{Count.lean}, \path{PrimeSums.lean}, \path{SeesawIdentity.lean}, \path{SpanningTheorem.lean}, \path{TheoremForPartners.lean}, \path{LiftVolumeHeight.lean}, \path{LongForms.lean}, \path{PrimeDegreeTransfer.lean}, \path{GeneralTheorem.lean}, \path{OddSha.lean}, and \path{Stickelberger.lean}.
+
+\subsection{Tier-1 Bypass: Five Layer-2 Mechanisms Clear for Totally Real Non-Abelian Fields}
+
+A crucial architectural surprise emerges from \texttt{FrobeniusCongruence.lean}, \texttt{ThetaProducts.lean}, and \texttt{Count.lean}: \texttt{lsernau/grh-lean} does \emph{not} use a higher-dimensional CM abelian variety to generate prime sums. Instead, it evaluates the theta function $\theta$ of a \emph{single} $1$-dimensional CM elliptic curve $C$ over $K = \Q(\sqrt{-d})$ ($d \equiv 7 \pmod 8$) on linear forms $u_j^\dagger z = \sum_{\tau \in \Phi(E), c} \overline{\tau(u_{j,c})} z_{\tau, c}$ coming from a Hermitian resolution of the identity $\sum_j m_j u_j u_j^\dagger = I_n$. At every prime $p$ inert in $K$ ($\chi_K(p) = -1$), the supersingular congruence $\theta(\pi_p z)/\theta(z)^{q_p} \equiv 1 \pmod{\pi_p}$ combines with a \emph{partner congruence} $\iota_p(\overline{\mathrm{pr}(e,\tau)(\alpha)}) \equiv \iota_p(\tau(\alpha))^{p^e} \pmod{\pi_p}$ to turn $\sum m_j (u_j^\dagger z)^{p^e}(u_j^\dagger z)$ into the diagonal coupling $\Gamma_e = \sum z_{\tau,c}^{p^e} z_{\mathrm{pr}(e,\tau), c} \pmod{\pi_p}$, from which Legendre's bound on factorials (\texttt{Count.lean}) yields the exact prime sum $\sum \Lambda(\nu)(1 - \chi_K(\nu))(a/\nu - \kappa(\mathrm{pr}(\tau)))_+$.
+
+Now let $H^+/\Q$ be a \emph{totally real} finite solvable \emph{non-abelian} Galois extension with group $G^+ = \Gal(H^+/\Q)$---for instance:
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item \textbf{Totally real $S_3$ ($H_{148}^+$):} the splitting field of $x^3 - x^2 - 3x + 1 = 0$ (discriminant $+148$, $|G^+| = 6$, even Maass dihedral representation $\rho_{148}$); or
+\item \textbf{Totally real $D_4$ ($H_{D_4}^+$):} the splitting field of $x^4 - 8x^2 + 11 = 0$ over $\Q(\sqrt{5})$ ($|G^+| = 8$, even Maass representation $\rho_{D_4}$).
+\end{itemize}
+Form the composite field $E_s := H^+(\sqrt{-d}, \zeta_{q_1})$ (disjoint from $K(\zeta_{q_1})$).
+
+\begin{theorem}[Non-Abelian Left-Action Partner Congruence and Trivial-Class Selection]\label{thm:tier1_bypass}
+For $E_s = H^+(\sqrt{-d}, \zeta_{q_1})$ with $H^+/\Q$ totally real Galois and $G^+ = \Gal(H^+/\Q)$ finite solvable:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{(CM-field and unitary-group layer.)} Complex conjugation $c = (1_{G^+}, -1, -1)$ lies in the center $Z(\Gal(E_s/\Q))$; hence $E_s$ satisfies \texttt{IsCMField} and \texttt{CMBase}, with CM type $\Phi(E_s) = G^+ \times (\Z/q_1\Z)^\times$.
+\item \emph{(Non-abelian left-action partner map.)} For every $p$-adic embedding $\iota_p$ with inert Frobenius $\varphi_p = (f_p, c_K, p) \in G^+ \times \{1, c_K\} \times (\Z/q_1\Z)^\times$, the left-action partner map
+\[
+\mathrm{pr}_{\iota_p}(e, (g, u)) := \big(f_p^e g,\, -p^e u\big) \in \Phi(E_s)
+\]
+is a bijection on $\Phi(E_s)$ satisfying $\iota_p(\overline{\mathrm{pr}_{\iota_p}(e,\tau)(\alpha)}) \equiv \iota_p(\tau(\alpha))^{p^e} \pmod{\pi_p}$ identically even when $G^+$ is non-abelian.
+\item \emph{(Conjugacy-invariant trivial-class selection.)} Choosing $\Phi_a := \{1_{G^+}\} \times \{u \equiv 1 \pmod{q_0}\}$ and $\Phi_b := \{1_{G^+}\} \times B$ (Behrend-sparse $B \subset \{u \equiv -1 \pmod{q_0}\}$) uses the singleton conjugacy class $\{1_{G^+}\} \subset G^+$, so the hit condition $f_p^e = 1_{G^+}$ is independent of $\iota_p$ and selects the exact nonnegative von Mangoldt weights $\1_{\{f_p^e = 1_{G^+}\}}\Lambda(p^e) = \frac{1}{|G^+|}\Lambda_{H^+}(p^e)$ of $\zeta_{H^+}(s)$, whose Chebotarev density $|\Phi_a|/f = \frac{1}{|G^+|\varphi(q_0)}$ cancels the archimedean main term identically.
+\item \emph{(Solvable base change and general Selmer twists.)} Both \texttt{PrimeDegreeTransfer.lean} (cyclic prime-degree steps: $2 \to 3$ for $S_3$; $2 \to 2 \to 2$ for $D_4$) and \texttt{GeneralTheorem.lean} (assuming only \texttt{[IsCMField E]}) transfer verbatim to $E_s$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Identify $\operatorname{Hom}(E_s, \C)$ with $\Gal(E_s/\Q) = G^+ \times \{1, c_K\} \times (\Z/q_1\Z)^\times$ via a base embedding $\tau_0$ ($\tau_\sigma = \tau_0 \circ \sigma$). Since $H^+$ is totally real, complex conjugation acts on the left by $c = (1_{G^+}, c_K, -1)$, which commutes with every element of $\Gal(E_s/\Q)$. For any odd $e \ge 1$ and inert prime $p$ ($\chi_K(p) = -1$), $\varphi_p^e = (f_p^e, c_K, p^e)$ acts on the left via $\iota_p(\tau_\sigma(\alpha))^{p^e} \equiv \iota_p(\tau_{\varphi_p^e \sigma}(\alpha)) \pmod{\pi_p}$. Writing $\varphi_p^e \sigma = c \cdot (c\varphi_p^e \sigma)$ gives $c\varphi_p^e (g, 1, u) = (f_p^e g, 1, -p^e u) \in \Phi(E_s)$, proving (1) and (2) with no commutativity requirement on $G^+$. For (3), if $\tau = (1_{G^+}, u) \in \Phi_a$, then $\mathrm{pr}_{\iota_p}(e, \tau) \in \Phi_b$ requires $f_p^e \cdot 1_{G^+} = 1_{G^+}$ (and $-p^e u \in B$); since $\{1_{G^+}\}$ is a singleton conjugacy class, $f_p^e = 1_{G^+}$ is independent of the choice of $\iota_p$ above $p$ and holds precisely when $\Frob_p^e = 1$ in $H^+$, contributing $\frac{1}{|G^+|}\Lambda_{H^+}(p^e) \ge 0$, while for $\tau \notin \Phi_a$ the Behrend weight cutoffs in \texttt{PrimeSums.lean} yield $(a/(nx_1) - \kappa(\sigma))_+ = 0$ independently of $\iota_p$. Statement~(4) follows directly from the Lean signatures of \texttt{IsStep} in \texttt{PrimeDegreeTransfer.lean} and \texttt{GeneralTheorem.lean}.
+\end{proof}
+
+\subsection{Wall~2: The Hidden Kronecker--Weber \texttt{OddSha} Obstruction and Tier-1 Lab}
+
+Despite five Layer-2 engines clearing cleanly for $E_s = H^+(\sqrt{-d}, \zeta_{q_1})$, auditing \path{Lib/Cyclotomic/OddSha.lean} and \path{Stickelberger.lean} uncovers a \emph{second, completely independent} barrier hidden inside Theorem~C's twist-selection engine (\path{FitTwistsExist.lean}):
+
+\begin{theorem}[Wall~2: Kronecker--Weber \texttt{OddSha} Obstruction]\label{thm:wall2_oddsha}
+In \texttt{lsernau/grh-lean}, the uniform Selmer/Tate--Shafarevich bound \path{New.exists_length_shaOdd_le}---which bounds $\operatorname{len}_{\mathcal{O}}\operatorname{Sha}^1_{\mathrm{odd}}(E_s, \mathcal{O}/\ell^n(-e)) \le v_{\mathcal{O}}(X)$ uniformly across all primes $\ell$ by a single integer $X \le 2^{4T^{27}}h_{E_s}$---requires an embedding $E_s \hookrightarrow \Q(\mu_N)$ so that $\operatorname{Sha}^1_{\mathrm{odd}}$ decomposes over Dirichlet characters $\psi \bmod N$ annihilated by cyclotomic Gauss-sum Stickelberger elements (\path{Stickelberger.lean}) and Kolyvagin derivative cocycles. By the Kronecker--Weber theorem, $E_s \hookrightarrow \Q(\mu_N)$ holds \textbf{if and only if $E_s/\Q$ is abelian}.
+\end{theorem}
+
+Together, Theorems~\ref{thm:cm_obstruction}, \ref{thm:tier1_bypass}, and~\ref{thm:wall2_oddsha} establish the exact \textbf{Two-Wall Hierarchy} of the post--November 2026 frontier (Table~\ref{tab:layer2_deep}):
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Tier~0 (Proved):} Abelian Dirichlet $L$-functions ($E_s = \Q(\sqrt{-d}, \zeta_{q_1})$). Clears both Wall~1 (CM) and Wall~2 (cyclotomic \texttt{OddSha}).
+\item \textbf{Tier~1 (Wall~2 only):} Totally real solvable non-abelian Artin $L$-functions (even Maass dihedral forms such as $H_{148}^+$ [$S_3$] and $H_{D_4}^+$ [$D_4$]). Clears \textbf{Wall~1} completely by Theorem~\ref{thm:tier1_bypass}; blocked solely by \textbf{Wall~2} (requiring Deligne--Ribet / Shintani Stickelberger elements~\cite{DeligneRibet1980} over totally real $H^+$ in place of cyclotomic \texttt{OddSha}) plus Layer-1 $GL_2$ twist zero avoidance.
+\item \textbf{Tier~2 (Walls~1 and~2):} Non-CM Artin $L$-functions, starting with $L(s, \eta(6z)\eta(18z))$ ($p = 3$) and all $L(s, \rho_p)$ ($p \ge 3$) needed for Artin's primitive root conjecture. Blocked by \emph{both} walls.
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Deep Layer-2 source-code audit of \texttt{lsernau/grh-lean}: Tier~1 (totally real solvable CM $E_s = H^+(\sqrt{-d}, \zeta_{q_1})$) versus Tier~2 (non-CM base-$2$ Kummer $L_3 = \Q(\zeta_3, 2^{1/3})$).}
+\label{tab:layer2_deep}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{3.40cm}
+  >{\raggedright\arraybackslash}p{3.45cm}
+  >{\raggedright\arraybackslash}p{2.25cm}
+  >{\raggedright\arraybackslash}p{2.35cm}
+  >{\raggedright\arraybackslash}p{3.55cm}@{}}
+\toprule
+Lean~4 Module & Core Mechanism & Tier~1 ($H^+$ CM) & Tier~2 ($L_3$) & Exact Verdict \\
+\midrule
+\texttt{FieldsAndPlaces.lean} & \texttt{IsCMField E}, \texttt{CMBase E} & \textbf{Clears} & Blocked (Wall~1) & $c$ central in $G^+\!\times\!\{1,c\}$, not $S_3$ \\
+\texttt{FrobeniusCongruence} & 1D CM curve $C/K$ (inert $p$) & \textbf{Clears} & Blocked (Lock~3) & $a_p(f_3)$ lives only on split primes \\
+\texttt{ThetaProducts.lean} & Partner map $\mathrm{pr}(e,\tau)$ on $\Phi$ & \textbf{Clears} & Blocked (Lock~2) & Left-action works for non-abelian $G^+$ \\
+\texttt{PrimeSums.lean} & Behrend $\{1_{G^+}\}$ selection & \textbf{Clears} & Blocked (Lock~2) & $\{1_{G^+}\}$ conjugacy-invariant \\
+\texttt{PrimeDegreeTransfer} & Prime-degree cyclic steps & \textbf{Clears} & Clears (solvable) & Climbs $S_3$ ($2\to 3$) \& $D_4$ ($2^3$) \\
+\texttt{GeneralTheorem.lean} & Selmer twists (\texttt{IsCMField}) & \textbf{Clears} & Blocked (Wall~1) & Needs CM structure only \\
+\texttt{OddSha.lean} & Uniform $\operatorname{Sha}^1_{\mathrm{odd}}$ via $E \subset \Q(\mu_N)$ & \textbf{Blocked (Wall~2)} & \textbf{Blocked (Wall~2)} & Kronecker--Weber forces $E/\Q$ abelian \\
+\texttt{TwistedLattice.lean} & Bost--Laurent covolume $\ge 0$ & \textbf{Clears} & \textbf{Clears (Arakelov)} & Holds over general number fields~\cite{Bost2001} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Our fourth laboratory (\texttt{totally\_real\_bypass\_lab.py}) validates Theorem~\ref{thm:tier1_bypass} directly on both explicit Tier-1 targets up to $X = 10^6$ (Figure~\ref{fig:totally_real_lab}):
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item \textbf{Direct partner-map check:} Verified bijectivity of $\mathrm{pr}_{\iota_p}(e, \tau)$ and conjugacy-invariance of $\{1_{S_3}\}$ across all $108$ triples $(f_p, e, g)$ in $H_{148}^+(\sqrt{-23})$.
+\item \textbf{Totally real $S_3$ ($H_{148}^+$, disc $+148$):} Observed $\{1_{S_3}\}$ density $13{,}034/78{,}496 = 0.166047$ (exact $1/6 = 0.166667$); trivial-class remainder stays cleanly bounded in $\sqrt{x}\,R_{23}^{H_{148}^+}(x) \in [-0.14, +2.43]$ across $x \le 10^6$; Fourier spectrum of the open even Maass Artin $L$-function $L(s, \rho_{148})$ detects critical-line zeros at $t \approx 3.04, 4.89, 5.96, 6.91, 8.34, 9.70, 10.59$.
+\item \textbf{Totally real $D_4$ ($H_{D_4}^+$ over $\Q(\sqrt{5})$):} Observed $\{1_{D_4}\}$ density $9{,}730/78{,}495 = 0.123957$ (exact $1/8 = 0.125000$); remainder stays cleanly bounded in $\sqrt{x}\,R_{23}^{H_{D_4}^+}(x) \in [-2.06, +1.68]$ across $x \le 10^6$; even Maass $L(s, \rho_{D_4})$ detects critical-line zeros at $t \approx 2.09, 2.92, 4.39, 5.49, 6.09, 7.03, 8.37$.
+\end{itemize}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.90\textwidth]{totally_real_bypass_lab.png}
+\caption{Tier-1 Bypass Lab (\texttt{totally\_real\_bypass\_lab.py}, $d = 23$, $X = 10^6$). Panels~1--2: trivial-class remainders $\sqrt{x}\,R_{23}^{H^+}(x)$ for totally real non-abelian $S_3$ ($H_{148}^+$, $[-0.14, +2.43]$) and $D_4$ ($H_{D_4}^+$ over $\Q(\sqrt{5})$, $[-2.06, +1.68]$), both clearing Wall~1 and obeying the one-sided ceiling. Panels~3--4: Fourier zero spectra ($X = 4 \times 10^5$) of the open even Maass dihedral $L$-functions $L(s, \rho_{148})$ and $L(s, \rho_{D_4})$.}
+\label{fig:totally_real_lab}
+\end{figure}
+
+\subsection{Minimal Geometric Axioms (G1--G7) and the Triple-Locked CM Wall for \texorpdfstring{$p = 3$}{p = 3}}
+
+Auditing the internal proofs of Theorems~A, B, and~C (\path{ArchimedeanSize.lean}, \path{SeesawIdentity.lean}, \path{SpanningTheorem.lean}, \path{TheoremForPartners.lean}, \path{LiftVolumeHeight.lean}, \path{LongForms.lean}, and \path{TwistedLattice.lean}) extracts exactly \textbf{seven minimal geometric axioms (G1--G7)} powering \texttt{star\_inequality}: (G1)~definite algebraic modular forms on a compact inner form at every infinite place~\cite{Gross1999}; (G2)~supersingular formal-group Frobenius congruence plus partner involution; (G3)~seesaw dual pair linking indefinite source $X_j$ to definite target $Y_j$; (G4)~tight-frame second-moment spanning via compact mass formula; (G5)~theta exchange / Rallis factorization of $Z(1)/Z(\xi)$ into $L$-values; (G6)~uniform $\operatorname{Sha}^1_{\mathrm{odd}}$ height control across twists (Wall~2); and (G7)~conjugacy-invariant nonnegative prime-weight selection for Landau's sign condition.
+
+Applying G1--G7 to $L(s, \eta(6z)\eta(18z)) = L(s, \psi_3/\Q(\sqrt{-3}))$ reveals that Wall~1 for $p = 3$ is not a single missing hypothesis but a \textbf{Triple-Locked Obstruction} (verified exhaustively by \texttt{cm\_wall\_p3\_audit.py}):
+
+\begin{theorem}[Triple-Locked Obstruction for $L(s, \eta(6z)\eta(18z))$]\label{thm:triple_lock}
+Attempting to run the definite unitary CM architecture of \texttt{lsernau/grh-lean} on $L(s, \eta(6z)\eta(18z)) = L(s, \psi_3 / K_3)$ ($K_3 = \Q(\sqrt{-3})$) fails by three independent locks:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{(Lock~1 --- Signature collapse; breaks G1, G3, G4.)} In $L_3 = \Q(\zeta_3, 2^{1/3})$ or any auxiliary composite $E_{\mathrm{aux}} = L_3(\sqrt{-d})$ ($d \neq 3$, $\Gal \cong S_3 \times \{\pm 1\}$), complex conjugation $c_{\mathrm{aux}} = (c_{S_3}, -1)$ centralizes only $4/12$ group elements. Hence the fixed field $E_{\mathrm{aux}}^{\langle c_{\mathrm{aux}} \rangle}$ has signature $(2, 2)$ (two complex places), not totally real $(6, 0)$. At every complex place $v$, $U(r)_{E_v^+} \cong GL_r(\C)$ is non-compact, destroying definite algebraic modular forms, the compact mass formula, and the seesaw target $Y_m$.
+\item \emph{(Lock~2 --- Partner-map twist; breaks G2, G7.)} In $S_3$, $0/8$ half-sets $\Phi$ ($\Phi \sqcup c\Phi = S_3$) flip under $3$-cycle Frobenii. In $E_{\mathrm{aux}}$, exactly $2/64$ half-sets ($\Phi_\pm = S_3 \times \{\pm 1\}$) survive left multiplication by inert $(f_p, -1)$, but the induced partner map shifts by $c_{S_3} f_p^e$ rather than $f_p^e$; its fixed-point hit condition $c_{S_3} f_p^e = 1_{S_3}$ selects the non-central single transposition $f_p^e = c_{S_3}$---which is neither conjugacy-invariant (breaking \texttt{PrimeSums.lean}) nor supported on split primes (since $a_p(\eta(6z)\eta(18z)) = 0$ on transpositions).
+\item \emph{(Lock~3 --- Supersingular vs.\ ordinary split-prime dichotomy; breaks G2 over $K_3$.)} Staying inside the abelian CM field $K_3 = \Q(\sqrt{-3})$ via the cubic-twist CM elliptic curve $C_2 : y^2 = x^3 + 4$ fails because Hermitian contraction $\sum m_j \tau'(u_j)\overline{\sigma(u_j)} = \delta_{\tau',\sigma}$ requires Frobenius to flip $c$ (inert supersingular primes $p \equiv 2 \pmod 3$). Yet $100\%$ of inert primes satisfy $a_p(C_2) = a_p(\eta(6z)\eta(18z)) = 0$ ($86/86$ direct point-counts for $5 \le p \le 10^3$; $0/4{,}806$ nonzero $a_p$ up to $10^5$), whereas $100\%$ of nonzero $a_p(\eta(6z)\eta(18z))$ ($4{,}784/4{,}784$ up to $10^5$; $80/80$ exact recovery of $\psi_3(\mathfrak{p})$ from $C_0, C_2, C_4$ for $p \le 10^3$) occur at split ordinary primes $p \equiv 1 \pmod 3$ where Hermitian contraction vanishes.
+\end{enumerate}
+\end{theorem}
+
+Table~\ref{tab:axioms_replacements} evaluates three candidate non-CM replacements across G1--G7: \textbf{R1} (definite quaternion/orthogonal groups $SO(V)$ over totally real $F^+$), \textbf{R2} (Shimura curves / weight-$1$ $GL_2$ / Bianchi modular forms), and \textbf{R3} (Bost--Laurent Arakelov slope lattices~\cite{Bost2001} paired with a bilinear/symmetric full-$\operatorname{Hom}$ Frobenius congruence and $GL_2$ Rankin--Selberg periods controlled by Kato/Flach/Darmon--Rotger Euler systems~\cite{Kato2004}). Only \textbf{R3} addresses all three locks for Tier~2 ($p = 3$).
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Minimal geometric axioms (G1--G7) of \texttt{star\_inequality} versus failure modes for $p = 3$ ($L_3$) and non-CM candidate replacements R1, R2, and R3.}
+\label{tab:axioms_replacements}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{3.05cm}
+  >{\raggedright\arraybackslash}p{3.35cm}
+  >{\raggedright\arraybackslash}p{3.75cm}
+  >{\raggedright\arraybackslash}p{4.85cm}@{}}
+\toprule
+Minimal Axiom & \texttt{lsernau/grh-lean} & Failure for $p = 3$ ($L_3$) & Candidate Replacements (R1 / R2 / R3) \\
+\midrule
+G1. Definite alg.\ forms & Compact $U(r)$ at all $v\in\Phi$ & $L_3(\sqrt{-23})^{\langle c\rangle}$ has sig.\ $(2,2)$ & R1: $F^+$ totally real only $|$ R2: non-compact $|$ R3: Arakelov bundles \\
+G2. Frobenius + partner & Inert $C/K$ + central $c$ & $0/8$ $S_3$ half-sets; $C_2$ inert $a_p=0$ & R1: inert-only $|$ R2: $f=1$ (no Behrend) $|$ R3: bilinear full-$\operatorname{Hom}$ pairing \\
+G3. Seesaw dual pair & $U(r,1) \to U(r)$ Poincar\'e & $GL_r(\C)$ non-compact at $\C$-places & R1: $(O(2n\!+\!1),Mp(4n))$ $|$ R2: no definite $Y_m$ $|$ R3: mixed signature \\
+G4. Tight-frame span & Compact mass formula & No finite double-coset mass & R1: Eichler--Shimura $|$ R2: wt-1 torsion $|$ R3: Arakelov rank bound \\
+G5. Theta exchange & Abelian Hecke $L$-values & Available over $K_3$, not $L_3$ & R1: Gan--Qiu--Takeda $|$ R2: Waldspurger $|$ R3: $GL_2$ Rankin--Selberg \\
+G6. Uniform $\operatorname{Sha}^1_{\mathrm{odd}}$ & Cyclotomic Stickelberger & Kronecker--Weber blocks non-ab. & R1: Deligne--Ribet / Shintani $|$ R2/R3: Kato / Darmon--Rotger Euler sys. \\
+G7. Landau sign ($\ge 0$) & Trivial class $\{1\}$ & Shifts to non-central $c_{S_3}$ & R1: clears $\{1_{G^+}\}$ $|$ R2: Prop.~\ref{prop:routeB} $|$ R3: full-$\operatorname{Hom}$ weights \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Sharpening Both Frontier Walls: Deligne--Ribet Splitting of Wall~2 and the Positivity--Trace Dichotomy}\label{sec:sharpened_walls}
+
+Inspecting the exact call sites of \path{OddSha.lean} inside \path{TrianglePrimes.lean}, \path{DenominatorBound.lean}, and \path{TwistingTheorem.lean}, together with \path{Exponent.lean}'s normal-form derivation $\theta(\varpi z) = W(z)\exp(c_\varpi \Xi_1(z))$, sharpens \emph{both} walls even further (verified computationally in \texttt{frontier\_threads\_lab.py}):
+
+\begin{proposition}[Wall~2 Splits: \texttt{TrianglePrimes} Clears Unconditionally; \texttt{OddSha} Reduces to Deligne--Ribet / Wiles over $H^+$]\label{prop:wall2_split}
+In \texttt{lsernau/grh-lean}, the cyclotomic hypothesis $E_s \subset \Q(\mu_N)$ enters at exactly two sites, with sharply different status for Tier~1 ($E_s = H^+(\sqrt{-d}, \zeta_{q_1})$):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{(Even classes / \path{TrianglePrimes.lean} --- NOT a wall.)} \path{exists_detecting_points_cocycles} uses $\Q(\mu_{N\ell^2})$ solely to apply Minkowski's class-number bound and the local idele-power index bound after adjoining $\mu_{\ell^2}$. Replacing $\Q(\mu_{N\ell^2})$ by $E_s(\mu_{\ell^2})$ yields the same polynomial bound on detecting points for \emph{any} number field $E_s$. Hence the entire Taylor--Wiles even-class elimination clears Tier~1 unconditionally.
+\item \emph{(Odd classes / \path{exists_length_shaOdd_le} --- reduced to abelian extensions of $H^+$.)} Because $E_s/H^+$ is an \emph{abelian} CM extension of the totally real field $H^+$ ($\Gal(E_s/H^+) \cong \{1, c_K\} \times (\Z/q_1\Z)^\times$), Wiles's proof of the Iwasawa main conjecture over totally real fields~\cite{Wiles1990} and Deligne--Ribet $p$-adic $L$-functions~\cite{DeligneRibet1980} split $\operatorname{Sha}^1_{\mathrm{odd}}(E_s, \mathcal{O}/\ell^n(-e))$ over characters $\psi$ of $\Gal(E_s/H^+)$, bounding its length uniformly across odd primes $\ell$ by the $\ell$-adic valuation of the explicit Klingen--Siegel rational integers $\operatorname{Nm}(w_{e+1}(H^+)\,L_{H^+}(-e, \psi^{-1}))$.
+\end{enumerate}
+\end{proposition}
+
+Evaluating the base case ($e = 1, \psi = \mathbf{1}$) directly on Tier-1 $H_{148}^+$ ($S_3$, quadratic subfield $\Q(\sqrt{37})$, cubic subfield $K_3 = \Q[x]/(x^3-x^2-3x+1)$ where $(2) = \mathfrak{p}_2^3$ is totally ramified via Eisenstein $f(x+1) = x^3 + 2x^2 - 2x - 2$) confirms Klingen--Siegel integrality to $8$--$10$ digits:
+\[
+L(-1, \chi_{37}) = -10, \quad
+L(-1, \rho_{148}) = 4 \;(\text{diff } 1.01\times 10^{-8}), \quad
+\zeta_{K_3}(-1) = -\tfrac{1}{3}, \quad
+\zeta_{H_{148}^+}(-1) = +\tfrac{40}{3},
+\]
+yielding the denominator-cleared Deligne--Ribet integer $w_2(H_{148}^+)\,\zeta_{H_{148}^+}(-1) = 24 \cdot \tfrac{40}{3} = 320 = 2^6 \cdot 5$. Thus for every prime $\ell \ge 7$, the $(e = 1, \psi = \mathbf{1})$ component of $\operatorname{Sha}^1_{\mathrm{odd}}$ over $H_{148}^+$ vanishes identically.
+
+Turning to Tier~2 ($p = 3$), stress-testing Candidate~\textbf{R3}'s bilinear full-$\operatorname{Hom}$ Frobenius pairing inside \path{Exponent.lean} uncovers a two-line universal theorem isolating the \emph{exact} irreducible barrier separating non-CM fields from CM and totally real fields:
+
+\begin{theorem}[Positivity--Trace Dichotomy for Bilinear Theta Products]\label{thm:positivity_trace}
+Let $L/\Q$ be a finite number field of signature $(r_1, r_2)$ with trace-form Gram matrix $G = (\Tr_{L/\Q}(e_i e_j))$, and let $G^{-1} = \sum_{j=1}^{[L:\Q]} m_j w_j w_j^T$ be any rational diagonalization ($w_j \in L$, $m_j \in \Q^\times$) satisfying $\sum_j m_j \alpha(w_j)\beta(w_j) = \delta_{\alpha,\beta}$ for all $\alpha, \beta \in \operatorname{Hom}(L, \C)$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{($p$-adic breakthrough: Locks~2 and~3 shatter.)} Evaluating the supersingular theta function $\theta(\varpi z)$ of a $1$-dimensional CM elliptic curve $C$ over an independent auxiliary field $K = \Q(\sqrt{-d})$ on the bilinear linear forms $u_j^T z := \sum_{\tau \in \operatorname{Hom}(L, \C)} \tau(w_j) z_\tau$ produces, at every prime $p$ inert in $K$, the exact mod-$p$ normal-form coupling
+\[
+\sum_j m_j (u_j^T z)^{p^e}(u_j^T z) \;\equiv\; \sum_{\tau \in \operatorname{Hom}(L,\C)} z_\tau^{p^e}\, z_{\varphi_p^e \tau} \pmod{\mathfrak{P}},
+\]
+requiring \emph{neither} $c \in Z(\Gal(L/\Q))$ nor a CM type $\Phi$. For $L_3 = \Q(\zeta_3, 2^{1/3})$ and $K = \Q(\sqrt{-23})$, this fires cleanly at split-cube primes such as $p = 43$, where $\chi_{-23}(43) = -1$ and $a_{43}(\eta(6z)\eta(18z)) = +2$: directly computing $M_{43} G_{43}^{-1} M_{43}^T \equiv I_6 \pmod{43}$ confirms the conjugacy-invariant trivial-class hit $\{1_{S_3}\}$.
+\item \emph{(Archimedean sign barrier.)} Whenever $r_2 > 0$ (any complex embedding $\bar\tau \neq \tau$),
+\[
+\sum_j m_j |\tau(w_j)|^2 = \sum_j m_j \tau(w_j)\bar\tau(w_j) = \delta_{\tau, \bar\tau} = 0,
+\]
+so \emph{no} bilinear resolution of the identity can have all weights $m_j > 0$; every diagonalization has exactly $r_2$ negative weights $m_j < 0$ (for $L_3$: $\det G = -2^4\cdot 3^9 = -314{,}928$, signature $(3, 3)$, versus $(6, 0)$ on totally real $H_{148}^+$). Consequently the bilinear theta product $\prod_{m_j > 0}\theta(\varpi u_j^T z)^{m_j} \big/ \prod_{m_j < 0}\theta(\varpi u_j^T z)^{|m_j|}$ is \emph{meromorphic} (with poles on the theta divisor at distance $r_0 = O(1)$), trapping Cauchy's derivative bound at $\log|F^{(a)}(0)| \approx a\log a$ rather than the entire order-$2$ bound $\frac{1}{2}a\log a$---an exact archimedean loss of $+\frac{1}{2}a\log a$ per lift ($+2{,}953.9$ at $a = 1{,}000$).
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:positivity_trace} crystallizes the entire geometric landscape of direct bilinear products, and naturally raises two sharp follow-up questions: (i)~are there any hidden Layer-1 or $\ell = 2$ blockers left for Tier~1, and (ii)~can an \emph{entire} order-$2$ theta product bypass Theorem~\ref{thm:positivity_trace}'s $+\frac{1}{2}a\log a$ meromorphic wall on $L_3$? Both questions have clean, decisive answers.
+
+\subsection{Closing Tier~1 and Isolating the Irreducible Compact-Torus Core of Tier~2}\label{sec:tier1_closure_and_torus_wall}
+
+Inspecting \path{Lib/Analytic/QuadraticTwist.lean}, \path{Lib/Cyclotomic/OddSha.lean}, \path{New/Congruences/Selmer/LValueSystems.lean}, \path{StickelbergerSystems.lean}, and \path{New/UpperBound/Size/ArchimedeanSize.lean} directly establishes three sharp results (verified computationally in \texttt{cyclotomic\_bypass\_and\_tier1\_lab.py}; Figure~\ref{fig:cyclotomic_tier1}).
+
+\begin{proposition}[Complete Tier-1 Blueprint: $GL_2$ Large-Sieve Closure and Absence of $\ell = 2$ or Selmer Obstructions]\label{prop:tier1_complete}
+For totally real solvable non-abelian targets $H^+ \in \{H_{148}^+, H_{D_4}^+\}$ with attached even Artin cusp form $\rho$, every remaining hurdle of \textup{\texttt{lsernau/grh-lean}} clears via proved theorems:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{(Layer~1: \textup{\texttt{QuadraticTwist.lean}} transfers via Heath-Brown's quadratic large sieve.)} For $GL_1$ characters $\chi_{-d}$ (conductor $q \sim d \le X$), the theta functional equation splits at $T = X^{1/2}$, where P\'olya--Vinogradov suffices for the mean square $\sum_{d \le X} J(\chi_{-d}, T) \ll X^{1+\varepsilon}$. For $GL_2$ twists $L(s, \rho \otimes \chi_{-d})$, the conductor scales quadratically as $q \sim N_\rho d^2 \sim X^2$, pushing the self-dual cutoff to $T = X$, where P\'olya--Vinogradov loses a factor of $X$. Replacing P\'olya--Vinogradov by Heath-Brown's quadratic large sieve~\cite{HeathBrown1995},
+\[
+\sum_{\substack{d \le X}}^* \left|\sum_{n \le N} \frac{\lambda_\rho(n)\chi_{-d}(n)}{n^{1/2+it}}\right|^2
+\;\ll_\varepsilon\; (XN)^\varepsilon (X + N)\sum_{n \le N} \frac{|\lambda_\rho(n)|^2}{n},
+\]
+at $N = T = X$ (using $|\lambda_\rho(n)|, |\mu_\rho(n)| \le d(n)$ from the Artin Ramanujan bound) restores $\sum_{d \le X}^* J(\rho \otimes \chi_{-d}, X) \ll_\varepsilon X^{1+\varepsilon}$ and cuts bad primes to $O(X^{1-\delta}) = o(X/\log X)$ (Figure~\ref{fig:cyclotomic_tier1}(a): observed $\mathrm{MeanSq}/\mathrm{Diag} \in [0.72, 1.28]$ for $X \in [60, 960]$ on $\rho_{148} \otimes \chi_{-d}$).
+\item \emph{(Layer~2: No hidden Selmer, $\ell = 2$, Spanning, Galois-Rep, or Prime-Sum wall.)} Direct source inspection of \path{LValueSystems.lean}, \path{StickelbergerSystems.lean}, \path{New/Spanning/MainTerm/GlobalSieve.lean}, and \path{Lib/GaloisRep/Main/AttachedRepresentations.lean} confirms that all four subsystems are polymorphic over an arbitrary CM field (\texttt{variable \{E : Type\} [Field E] [CMType E]}) with zero abelian hypothesis. Likewise, \path{PrimeSums.lean}'s \path{card_filter_mem_bPlaces} relies solely on left-translation bijectivity (\path{Equiv.mulLeft}), which transfers verbatim to the non-abelian group $G^+ \times (\Z/q_1\Z)^\times$ because trivial-class selection $\Frob_p^e = 1_{G^+}$ is conjugacy-invariant. Finally, \path{OddSha.lean} handles all small primes $\ell \le N + e + 3$---including $\ell = 2$---by a crude ray-class-group generator count valid over arbitrary number fields, restricting the cyclotomic input solely to large odd primes $\ell$, where Wiles~\cite{Wiles1990} and Deligne--Ribet~\cite{DeligneRibet1980} (and Greither~\cite{Greither1992} for $\ell = 2$) apply verbatim to the abelian CM extension $E_s/H^+$.
+\end{enumerate}
+\end{proposition}
+
+For Tier~2 ($p = 3$), Theorem~\ref{thm:positivity_trace}'s $+\frac{1}{2}a\log a$ meromorphic wall turns out \emph{not} to be the final barrier: it is completely broken by an explicit entire order-$2$ cyclotomic product over an abelian CM field, which in turn exposes the truly irreducible core of Wall~1.
+
+\begin{theorem}[Cyclotomic $\zeta_q$-Bypass of the Meromorphic Barrier on $L_3$]\label{thm:cyclotomic_bypass}
+In the $\Z$-basis $\{1, \alpha, \alpha^2, \omega, \omega\alpha, \omega\alpha^2\}$ of $L_3 = \Q(\zeta_3, 2^{1/3})$ ($\alpha = 2^{1/3}$, $\omega = \zeta_3$), the inverse trace form $G^{-1} = \sum_{j=1}^6 m_j w_j w_j^T$ admits an exact denominator-free integer realization with multiplicities $m = (+1, -3, +1, -1, -3, +3)$ and six integer linear forms
+\begin{align*}
+\ell_1(X) &= 3X_1, & \ell_2(X) &= X_1 + X_4, & \ell_3(X) &= 3X_2 + 3X_3, \\
+\ell_4(X) &= 3X_2 - 3X_3, & \ell_5(X) &= X_2 + X_3 + X_5 + X_6, & \ell_6(X) &= X_2 - X_3 + X_5 - X_6,
+\end{align*}
+satisfying $\ell_j(X) = \sum_{\tau \in \operatorname{Hom}(L_3,\C)} \tau(w_j) z_\tau$ under $z_\tau = \sum_{k=1}^6 \tau(e_k) X_k$. For any fixed prime $q \ge 5$, define the \textbf{entire order-$2$} theta product over the abelian CM field $E_0 = \Q(\sqrt{-d}, \zeta_q)$:
+\begin{equation}\label{eq:Fq_def}
+F_q(X) \;:=\; \prod_{m_j > 0} \theta\big(\varpi\,\ell_j(X)\big)^{m_j} \;\cdot\; \prod_{m_j < 0} \prod_{r=1}^{q-1} \theta\big(\varpi\,\zeta_q^r\,\ell_j(X)\big)^{|m_j|}.
+\end{equation}
+Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{(Exact mod-$p$ coupling for all $j \ge 0$.)} At every prime $p \nmid 6q$ inert in $\Q(\sqrt{-d})$ with $q \nmid (p^e + 1)$ (density $\frac{q-2}{q-1}$ of all inert primes; $\frac{3}{4}$ for $q = 5$), $\sum_{r=1}^{q-1} \zeta_q^{r p^j (p^e+1)} = -1$ for every $j \ge 0$, so $F_q(X)$ reproduces the exact normal-form coupling $\Gamma_e^{p^j} = (\sum_{\tau} z_\tau^{p^e} z_{\varphi_p^e \tau})^{p^j}$ modulo $\pi_p$ (verified directly in $\F_{43}$ with $0/36$ mismatches at split-cube $p = 43$, and at $p = 67$; at $p = 19, 109 \equiv -1 \pmod 5$, $F_5$ drops out while $F_7$ recovers $0$ error).
+\item \emph{(Complete elimination of the $+\frac{1}{2}a\log a$ loss.)} Because every exponent in~\eqref{eq:Fq_def} is positive, $F_q(X)$ is entire of order~$2$ on $\C^6$, reducing its jet excess over the totally real reference from $+\frac{1}{2}a\log a$ ($+3{,}453.9$ asymptotic / $+1{,}738.4$ actual at $a = 1{,}000$) to a pure $O(a)$ type constant ($0.45815\,a$ for $q = 5$; Figure~\ref{fig:cyclotomic_tier1}(b)). Moreover, the missing $\frac{1}{q-1}$ fraction of prime sums lowers $s_{\mathrm{main}}$ by $\frac{1}{q-1} a\log(a/\bar\kappa) \approx \frac{1}{q-1} a\log x_1 = o(a\log b)$, which is absorbed into a $o(1)$ shift of $\log N \asymp m\log b$ inside \textup{\texttt{ArchimedeanSize.lean}}.
+\end{enumerate}
+\end{theorem}
+
+Since $F_5(X)$ clears \emph{both} the $p$-adic coupling barrier (Locks~2--3) and the analytic $+\frac{1}{2}a\log a$ barrier over an abelian CM field $E_0 = \Q(\sqrt{-23}, \zeta_5)$, why does it not immediately prove GRH for $L(s, \eta(6z)\eta(18z))$? Computing the positive-definite Hermitian form $Q_5(X) = \sum_{m_j>0} m_j|\ell_j(X)|^2 + 4\sum_{m_j<0}|m_j||\ell_j(X)|^2$ in the Frobenius-diagonal $z_\tau$-basis reveals the truly irreducible barrier:
+
+\begin{theorem}[Compact-Torus Obstruction: The Irreducible Core of Wall~1 for $p = 3$]\label{thm:compact_torus}
+Let $L/\Q$ be a finite Galois extension and $E_0$ an abelian CM field linearly disjoint from the non-abelian core of $L$. A compact-at-$\infty$ algebraic torus $T/E_0^+$ acts diagonally on the Frobenius coordinates $\{z_\tau : \tau \in \operatorname{Hom}(L, \C)\}$ with a $\Gal(L/\Q)$-equivariant Behrend weight decomposition $\kappa(\tau) \in \{b, a/x_1\}$ separating the trivial class $\{1\}$ \emph{if and only if} $c \in Z(\Gal(L/\Q))$.
+\end{theorem}
+
+\begin{proof}
+On any compact real torus $T(\R)$, complex conjugation $c_{\C/\R}$ acts by inversion $t \mapsto t^{-1}$, hence acts on the character lattice $X^*(T)$ by $-1$, which lies in the center of $\operatorname{Aut}(X^*(T))$ and commutes with the Galois action on the weight lines $\{\C e_\tau\}$. On the Frobenius basis $\{z_\tau\}$ of $L_3 = \Q(\zeta_3, 2^{1/3})$, however, $c_{\C/\R}$ acts as left multiplication by the non-central transposition $c_{S_3} \in S_3$. Consequently no compact torus over $E_0^+$ can keep the six Frobenius lines simultaneously invariant and orthogonal. Explicitly, for $F_5(X)$, the Hermitian matrix $Q_5^{(z)} = (E^{-1})^* Q_5^{(X)} E^{-1}$ is strictly positive definite (eigenvalues $0.335, 0.417, 0.517, 7.732, 9.583, 11.952$), yet satisfies $(E^{-1})^* G E^{-1} = P_{\mathrm{conj}}$ (to $5.00\times 10^{-16}$) and exhibits large non-zero conjugate couplings $|(Q_5)_{\tau,\bar\tau}| \in \{0.918, 2.083, 4.656\}$ against diagonal $(Q_5)_{\tau,\tau} = 5.089$ (Figure~\ref{fig:cyclotomic_tier1}(c)), forcing every $U(6)$-invariant representation to collapse the six distinct weights $\kappa(\tau)$ into a single symmetric degree and erasing Behrend's zero-detector asymmetry.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{cyclotomic_bypass_and_tier1.png}
+\caption{\textbf{(a)}~Tier-1 Layer-1 closure: normalized quadratic mean square for $L(s, \rho_{148}\otimes\chi_{-d})$ stays $O(1)$ ($0.72$--$1.28$) across $X \in [60, 960]$, matching Heath-Brown's $GL_2$ large sieve $O(X^\varepsilon)$ while P\'olya--Vinogradov diverges as $O(X)$. \textbf{(b)}~Tier-2 cyclotomic bypass: the entire order-$2$ product $F_5(X)$ eliminates Theorem~\ref{thm:positivity_trace}'s $+\frac{1}{2}a\log a$ meromorphic barrier down to a pure linear type constant $0.458\,a$. \textbf{(c)}~Irreducible core of Wall~1: the strictly positive-definite Hermitian matrix $|(Q_5)_{\tau,\sigma}|$ of $F_5(X)$ in the Frobenius basis $\operatorname{Hom}(L_3,\C)$ is non-diagonal, with bright conjugate couplings ($4.66, 2.08, 0.92$) illustrating Theorem~\ref{thm:compact_torus}.}
+\label{fig:cyclotomic_tier1}
+\end{figure}
+
+\subsection{Hyperbolic Unit Collapse, PHS \texorpdfstring{$A_{p-1}$}{A\_(p-1)}-Decomposition, and the Algebraic--Analytic--Arakelov Trilemma}\label{sec:hyperbolic_unit_trilemma}
+
+Probing Theorem~\ref{thm:compact_torus} across non-abelian compact Lie groups ($S^3 \cong SU(2)$, $SU(3)$, compact $E_{8(-248)}$), Polarized Hodge Structures (PHS), and the internal proof of \textup{\texttt{TwistedLattice.lean}} sharpens Wall~1 to its final, airtight arithmetic core (verified in \path{hyperbolic_unit_phs_lab.py} to $10^{-14}$--$10^{-16}$; Figure~\ref{fig:hyperbolic_phs}).
+
+\begin{theorem}[Universal Compact-Group Torus Obstruction and $E_8$ Real-Form Split]\label{thm:universal_compact_e8}
+Let $G/\Q$ be \emph{any} reductive algebraic group whose real points $G(\R)$ are compact (including $S^3 \cong SU(2)$, $SU(3)$, $U(6)$, $\operatorname{Spin}(8)$, and compact $E_{8(-248)}$), and let $T \subset G$ be a $\Q$-torus splitting over $L_3 = \Q(\zeta_3, 2^{1/3})$. Because $T(\R) \cong (S^1)^d$ is compact, complex conjugation $c \in S_3 = \Gal(L_3/\Q)$ acts on $X^*(T) \cong \Z^d$ as $\rho(c) = -I_d$. The dihedral relation $crc = r^{-1}$ then forces
+\[
+\rho(r^{-1}) = (-I_d)\rho(r)(-I_d) = \rho(r) \;\implies\; \rho(r)^2 = I_d = \rho(r)^3 \;\implies\; \rho(r) = I_d.
+\]
+Hence every compact $\Q$-torus splitting over $L_3$ collapses to the abelian CM subfield $\Q(\zeta_3)$ and is completely blind to $2^{1/3}$ and $L(s, \eta(6z)\eta(18z))$. In $E_8$'s three real forms:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item Compact $E_{8(-248)}$ ($c = -I_8 \in Z(W(E_8))$) hosts Tier-1 CM $H_{148}^+(\sqrt{-d})$ faithfully via $S_3 \times \{\pm 1\} \subset W(A_2)^4 \subset W(E_8)$, but blocks Tier-2 $L_3$.
+\item Quaternionic $E_{8(-24)}$ ($K = (E_7 \times SU(2))/\mu_2$, real rank~$4$) and split $E_{8(8)}$ accommodate $L_3$'s $A_2$-torus $T_{\rho_3}(\R) \cong S^1 \times \R^\times$ (where $c$ has eigenvalues $(-1,+1)$, splitting the compact Hopf fiber $S^1$ from a hyperbolic ray $\R^\times$), at the cost of leaving compact algebraic modular forms and Hermitian symmetric domains.
+\end{enumerate}
+\end{theorem}
+
+On the other hand, switching from compact unitary metrics to the canonical \textbf{Polarized Hodge Structure (PHS) / Arakelov metric} $H_{\mathrm{PHS}}(L_p) := E_p^* E_p$ restores exact Frobenius orthogonality---and remarkably, \textup{\texttt{TwistedLattice.lean}} already accepts it without requiring $c \in Z(\Gal(L/\Q))$:
+
+\begin{proposition}[PHS $A_{p-1}$-Block Decomposition and \textup{\texttt{TwistedLattice.conjAut}} Compatibility]\label{prop:phs_twisted_lattice}
+For every odd prime $p$ and Kummer field $L_p = \Q(\zeta_p, 2^{1/p})$ in the basis $\{\zeta_p^j (2^{1/p})^k : 0 \le k < p,\; 0 \le j < p-1\}$, the trace form $G_p = E_p^T E_p$ has signature $(\frac{p(p-1)}{2}, \frac{p(p-1)}{2})$ and satisfies $(E_p^{-1})^* G_p E_p^{-1} = P_{\mathrm{conj}}$ (Hodge--Riemann orthogonality). Applying the Weil operator $C = c_{\C/\R}$ yields the positive-definite PHS / Arakelov metric
+\begin{equation}\label{eq:phs_blocks}
+H_{\mathrm{PHS}}(L_p) \;=\; E_p^* E_p \;=\; \bigoplus_{k=0}^{p-1} p \cdot 2^{2k/p}\,\big(p I_{p-1} - J_{p-1}\big),
+\qquad
+\det H_{\mathrm{PHS}}(L_p) \;=\; 2^{(p-1)^2}\,p^{p(2p-3)} \in \Z_{>0},
+\end{equation}
+verified to $10^{-13}$--$10^{-16}$ for $p = 3, 5, 7$ (for $p = 3$: $3A_2 \oplus 3{\cdot}2^{2/3} A_2 \oplus 3{\cdot}2^{4/3} A_2$, three $A_2$ Cartan blocks embedded in $A_2^4 \subset E_8$, with irrational scales $2^{2/3}, 2^{4/3}$ preventing $\Q$-rationality in the $X$-basis). In the Frobenius $z_\tau$-basis, however, $H_{\mathrm{PHS}}^{(z)} = I_{p(p-1)}$ is rational and strictly orthogonal. Moreover, \textup{\texttt{TwistedLattice.lean}}'s \textup{\texttt{conjAut}} identity $\sigma(\overline{z}) = \overline{(c\sigma c)(z)}$ and exterior Cauchy--Schwarz bound \textup{\texttt{norm\_map\_det\_gram\_le}} hold verbatim on $L_3$ with \textup{\texttt{gramMatrix}} $= I_6$ even though $r' = crc = r^2 \neq r$ (verified to $<10^{-13}$ across all $6$ elements of $S_3$, with Cauchy--Schwarz ratio $0.4422 < 1$ on Behrend-asymmetric families at $r, r^2$).
+\end{proposition}
+
+Together, Theorem~\ref{thm:cyclotomic_bypass} ($F_5(X)$) and Proposition~\ref{prop:phs_twisted_lattice} ($H_{\mathrm{PHS}}^{(z)} = I_6$ + \texttt{TwistedLattice}) clear the $p$-adic normal form, entire order-$2$ jet growth, Frobenius orthogonality, \emph{and} covolume conjugation bounds on $L_3$. What still blocks assembling Theorems~A, B, and~C into a proof of GRH for $L(s, \eta(6z)\eta(18z))$? Inspecting \texttt{DefiniteKernelSize.lean} (\texttt{modKernelStdSpace\_embFin\_mul}) reveals an explicit algebraic unit witnessing the collapse of Behrend's weight asymmetry on every algebraic automorphic space over $L_3$:
+
+\begin{theorem}[Hyperbolic Unit Collapse and Explicit Witness Unit in $U(1)_{L_3/K_3}(\mathcal{O}_{K_3})$]\label{thm:hyperbolic_unit}
+Let $\alpha = 2^{1/3}$, $\omega = \zeta_3$, $u_1 = 1 + \alpha + \alpha^2 \approx 3.84732$ be the fundamental unit of $K_3 = \Q(2^{1/3})$, and $u_2 = 1 + \omega\alpha + \omega^2\alpha^2$, $u_3 = 1 + \omega^2\alpha + \omega\alpha^2$. Then the relative quotient
+\begin{equation}\label{eq:witness_unit}
+v \;:=\; \frac{u_2}{u_3} \;=\; -1 - \alpha + 2\alpha^2 + 2\omega - 2\omega\alpha + \omega\alpha^2 \;\in\; \mathcal{O}_{L_3}^\times
+\end{equation}
+is an exact global unit of norm $+1$ with palindromic minimal polynomial $P_v(x) = x^6 + 12x^5 + 51x^4 - 20x^3 + 51x^2 + 12x + 1$ satisfying $v \cdot c(v) = 1$, hence $v \in U(1)_{L_3/K_3}(\mathcal{O}_{K_3})$. At the infinite places of $L_3$, $v$ splits cleanly into a compact Hopf circle and a hyperbolic ray:
+\begin{align*}
+|\tau_0(v)| &= |\bar\tau_0(v)| = 1 \quad (\arg/\pi = \pm 0.375545,\text{ non-torsion}), \\
+|\tau_2(v)| &= u_1^{3/2} \approx 7.54637, \qquad |\tau_1(v)| = u_1^{-3/2} \approx 0.13251.
+\end{align*}
+Consequently, any non-zero algebraic automorphic form of weight $\kappa : \operatorname{Hom}(L_3, \C) \to \Z$ invariant under the central integral unit $v^n \in Z(U(r)_{L_3/K_3}(\mathcal{O}_{K_3}))$ (for all $n \in \Z$) must satisfy $|\chi_\kappa(v)| = 1$, forcing $\kappa(\tau_1) + \kappa(\bar\tau_1) = \kappa(\tau_2) + \kappa(\bar\tau_2)$---and under the full $A_2$ hexagonal unit lattice $\mathcal{O}_{L_3}^\times$ (Gram matrix $\frac{3}{4}(\log u_1)^2 A_2$, verified to $4.44 \times 10^{-16}$), forcing equal total weight across all three complex places of $L_3$ and annihilating Behrend's weight asymmetry $\kappa(\tau) \in \{b, a/x_1\}$.
+\end{theorem}
+
+\begin{corollary}[The Algebraic--Analytic--Arakelov Trilemma for $p = 3$]\label{cor:trilemma_p3}
+Every route extending \texttt{lsernau/grh-lean} to $L(s, \eta(6z)\eta(18z))$ confronts a three-way structural fork:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Algebraic automorphic forms over $L_3$} ($\kappa(\tau) \in \Z$, required for both Theorem~A's $p$-adic jets and Theorem~C's Rallis inner-product lower bound) are killed by Theorem~\ref{thm:hyperbolic_unit}'s Hyperbolic Unit Collapse ($v = u_2/u_3$ equalizes weights across places, recovering Weil's theorem on type-$A_0$ Hecke characters).
+\item \emph{Continuous / Maass archimedean parameters} (imaginary exponents $i t_\tau \in i\R$ satisfying $|\tau(v)|^{it_\tau} = 1$, matching weight-$1$ $\eta(6z)\eta(18z)$) escape Theorem~\ref{thm:hyperbolic_unit}, but possess no finite-dimensional polynomial jets $\partial^\kappa$, disabling Theorem~A's $p$-adic divisibility engine (\texttt{Count.lean}).
+\item \emph{Pure Arakelov / Bost polynomial bundles} pairing $F_5(X)$ (Theorem~\ref{thm:cyclotomic_bypass}) with $H_{\mathrm{PHS}}^{(z)} = I_6$ and \texttt{TwistedLattice.lean} (Proposition~\ref{prop:phs_twisted_lattice}) bypass \emph{both} Theorem~\ref{thm:hyperbolic_unit} and Theorem~\ref{thm:compact_torus}, but lack a Seesaw / Rallis inner product, dropping Theorem~C's lower bound from \texttt{mainAmount} to~$0$ and removing the level-$N$ cancellation $-a\log N$.
+\end{enumerate}
+\end{corollary}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{hyperbolic_unit_phs_e8.png}
+\caption{\textbf{(a)}~Hyperbolic witness unit $v = u_2/u_3 \in U(1)_{L_3/K_3}(\mathcal{O}_{K_3})$: $|\tau_0(v)| = 1$ (non-torsion compact Hopf circle $S^1$) versus $|\tau_2(v)| = u_1^{3/2} = 7.546$ and $|\tau_1(v)| = 0.133$ (hyperbolic ray $\R^\times$), forcing total-weight collapse (Theorem~\ref{thm:hyperbolic_unit}). \textbf{(b)}~Exact $A_2$ hexagonal Dirichlet unit lattice of $\mathcal{O}_{L_3}^\times$ in $\R^3_0$ (to $4.44\times 10^{-16}$) showing $\log u_1$, $\log u_2$, and the vertical hyperbolic flow $\log v = \log(u_2/u_3)$. \textbf{(c)}~Exact PHS / Arakelov Hodge metric $H_{\mathrm{PHS}}(L_3) = 3A_2 \oplus 3{\cdot}2^{2/3}A_2 \oplus 3{\cdot}2^{4/3}A_2$ (Proposition~\ref{prop:phs_twisted_lattice}), three $A_2$ Cartan blocks embedded in $A_2^4 \subset E_8$ whose Frobenius-basis form $I_6$ passes \texttt{TwistedLattice.lean}.}
+\label{fig:hyperbolic_phs}
+\end{figure}
+
+% ==============================================================================
+\section{Calibrated Contributions and Sharpened Research Roadmap}
+% ==============================================================================
+
+\subsection{What Is Original vs.\ What Is Repackaged}
+
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Original analytical, structural, and computational contributions:}
+  \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item The \emph{deep module-by-module audit of \texttt{lsernau/grh-lean}} (Tables~\ref{tab:audit}, \ref{tab:layer2_deep}, and~\ref{tab:axioms_replacements}) establishing the \textbf{Two-Wall Hierarchy}: \textbf{Wall~1} (Theorem~\ref{thm:cm_obstruction} and Corollary~\ref{cor:kummer_block}), the \textbf{Tier-1 Bypass Theorem} (Theorem~\ref{thm:tier1_bypass}), \textbf{Wall~2} and its Deligne--Ribet / Wiles splitting (Theorem~\ref{thm:wall2_oddsha} and Proposition~\ref{prop:wall2_split}), and the \textbf{Complete Tier-1 Blueprint} (Proposition~\ref{prop:tier1_complete}: Heath-Brown $GL_2$ large sieve + absence of $\ell = 2$ or Selmer obstructions).
+  \item The \emph{minimal seven-axiom extraction (G1--G7)}, the \textbf{Triple-Locked Obstruction} (Theorem~\ref{thm:triple_lock}), the \textbf{Positivity--Trace Dichotomy} (Theorem~\ref{thm:positivity_trace}), the \textbf{Cyclotomic $\zeta_q$-Bypass} $F_q(X)$ (Theorem~\ref{thm:cyclotomic_bypass}), the \textbf{Compact-Torus \& Universal Compact-$E_8$ Obstructions} (Theorems~\ref{thm:compact_torus} and~\ref{thm:universal_compact_e8}), the \textbf{PHS $A_{p-1}$-Block Decomposition \& \texttt{TwistedLattice.conjAut} Compatibility} (Proposition~\ref{prop:phs_twisted_lattice}), and the \textbf{Hyperbolic Unit Collapse \& Algebraic--Analytic--Arakelov Trilemma} (Theorem~\ref{thm:hyperbolic_unit} and Corollary~\ref{cor:trilemma_p3}, witnessed explicitly by $v = u_2/u_3 \in U(1)_{L_3/K_3}(\mathcal{O}_{K_3})$).
+  \item The \emph{Route-B Landau Half-Plane Reduction} (Proposition~\ref{prop:routeB}), showing that Layer~1 of \texttt{lsernau/grh-lean} transfers to $\zeta_{\Q(2^{1/3})}(s) = \zeta(s)L(s,\eta(6z)\eta(18z))$ with exact pole cancellation and zero ramified error (complementing the general Dedekind/$GL_n$ Robin and triangular-sum Lean interfaces of Whidden~\cite{Whidden2026}).
+  \item Eight reproducible Python laboratories validating every numerical and algebraic claim: $9{,}590$-prime modular confirmation and $12/12$ zero stabilization of $L(s,\eta(6z)\eta(18z))$ (\path{verify_clock_zeros.py}); exact \path{primeRemainder} and Davenport--Heilbronn control (\path{one_sided_lab.py}); $13$-digit Weil verification, dipole off-line detection, missing-prime floor breaks, and $B[2] \times B[3]$ interlocking clock reconstruction to $1.17 \times 10^{-14}$ (\path{multibase_dipole_lab.py}); Tier-1 bounded remainders and even Maass spectra for $H_{148}^+$ ($S_3$) and $H_{D_4}^+$ ($D_4$) (\path{totally_real_bypass_lab.py}); exhaustive $S_3$ / $C_2$ verification of the $p = 3$ Triple-Locked CM Wall (\path{cm_wall_p3_audit.py}); Klingen--Siegel $w_2(H_{148}^+)\zeta_{H_{148}^+}(-1) = 320$ and bilinear Positivity--Trace audit (\path{frontier_threads_lab.py}); $GL_2$ Heath-Brown large-sieve and cyclotomic $F_5(X)$ / $Q_5^{(z)}$ verification (\path{cyclotomic_bypass_and_tier1_lab.py}); and the hyperbolic witness unit $v$, $A_2$ unit lattice, $H_{\mathrm{PHS}}(L_p)$ ($p = 3,5,7$), $E_8$ real-form split, and \path{TwistedLattice.conjAut} verification (\path{hyperbolic_unit_phs_lab.py}).
+  \end{itemize}
+\item \textbf{Repackaged standard theory and literature positioning:} Propositions~\ref{prop:clock_traces}, \ref{prop:abelianize}, \ref{prop:artin}, and~\ref{prop:multibase} are elementary consequences of Kummer theory, Artin induction, and inclusion--exclusion, organized here to align repeating-decimal period arithmetic directly with the post--November 2026 boundary of \texttt{lsernau/grh-lean}; similarly, the Galois equivalence underlying Theorem~\ref{thm:cm_obstruction} is classical~\cite{Shimura1971,Dodson1984,CohenOdoni1990,MilneCM}. As of November 28, 2026, all published accounts of the Alp\"oge / \texttt{grh-lean} proof~\cite{Alpoge2026,Sernau2026,Rubinstein2026,Sutherland2026,Slijepcevic2026,Zhang2026} treat exclusively the Dirichlet $L$-function (abelian) case, while unconditional non-abelian zero-free half-planes remain at $\RePart(s) > 31/32$~\cite{CuretonThorner2026} and $\RePart(s) > 7/8$~\cite{Hu2026}. To our knowledge, the Two-Wall non-abelian classification, the Complete Tier-1 totally real blueprint, the Cyclotomic $\zeta_q$-Bypass, the Universal Compact-Group / $E_8$ real-form obstruction, the exact PHS $A_{p-1}$-block decomposition, and the Hyperbolic Unit Collapse Trilemma for $L_3 = \Q(\zeta_3, 2^{1/3})$ have not appeared elsewhere.
+\end{enumerate}
+
+\subsection{Sharpened Open Problems Beyond November 2026}
+
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Tier~1 (ready for Lean formalization): Totally real solvable non-abelian $S_3$ ($H_{148}^+$) and $D_4$ ($H_{D_4}^+$).} By Theorem~\ref{thm:tier1_bypass} and Propositions~\ref{prop:wall2_split} and~\ref{prop:tier1_complete}, no mathematical obstruction remains for $H_{148}^+$ or $H_{D_4}^+$: formalizing Heath-Brown's quadratic large sieve~\cite{HeathBrown1995} inside \texttt{QuadraticTwist.lean} and Wiles / Deligne--Ribet~\cite{Wiles1990,DeligneRibet1980} inside \texttt{OddSha.lean} for abelian CM extensions $E_s/H^+$ yields a complete proof of GRH for the first non-abelian Artin $L$-functions.
+\item \textbf{Tier~2 (Algebraic--Analytic--Arakelov Trilemma): $L(s, \eta(6z)\eta(18z))$ ($p = 3$) and Artin's primitive root conjecture.} Theorem~\ref{thm:cyclotomic_bypass} and Proposition~\ref{prop:phs_twisted_lattice} clear the $p$-adic coupling, entire order-$2$ jet growth, Frobenius orthogonality, and \texttt{TwistedLattice} conjugation barriers via $F_5(X)$ and $H_{\mathrm{PHS}}^{(z)} = I_6$. By Theorem~\ref{thm:hyperbolic_unit} and Corollary~\ref{cor:trilemma_p3}, breaking the final wall for $p = 3$ requires supplying a non-trivial Theorem-C covolume lower bound (replacing Rallis's inner product and the level-$N$ cancellation $-a\log N$) inside a Bost Arakelov slope lattice~\cite{Bost2001} that does not impose $\mathcal{O}_{L_3}^\times$-invariance, paired with $GL_2$ Rankin--Selberg periods controlled by Kato/Flach/Darmon--Rotger Euler systems~\cite{Kato2004}.
+\item \textbf{Zero simplicity.} Simplicity of zeros ($\ord_\rho\zeta = 1$) is not established by Theorem~\ref{thm:grh2026} (since Landau's criterion detects poles of $-\zeta'/\zeta$ regardless of multiplicity) and remains open even for $\zeta(s)$.
+\end{enumerate}
+
+% ==============================================================================
+\begin{thebibliography}{99}
+\small\raggedright
+
+\bibitem{Alpoge2026}
+L.~Alp\"oge (with Claude), \emph{Remark} and Lean~4 formalization archive, November 20, 2026, \url{https://alpo.ge/remark.pdf}.
+
+\bibitem{Bagchi1981}
+B.~Bagchi, \emph{The Statistical Behaviour and Universality Properties of the Riemann Zeta-Function and Other Allied Dirichlet Series}, Ph.D.\ thesis, Indian Statistical Institute, Calcutta, 1981.
+
+\bibitem{BombieriLagarias1999}
+E.~Bombieri and J.~C.~Lagarias, \emph{Complements to Li's criterion for the Riemann hypothesis}, J.\ Number Theory \textbf{77} (1999), no.~2, 274--287.
+
+\bibitem{Bost2001}
+J.-B.~Bost, \emph{Algebraic leaves of algebraic foliations over number fields}, Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{93} (2001), 161--221.
+
+\bibitem{CohenOdoni1990}
+S.~D.~Cohen and R.~W.~K.~Odoni, \emph{Galois groups associated with CM-fields, skew-symmetric matrices and orthogonal matrices}, Glasgow Math.\ J.\ \textbf{32} (1990), no.~1, 35--46.
+
+\bibitem{CuretonThorner2026}
+D.~Cureton and J.~Thorner, \emph{A quasi-Riemann hypothesis for Dedekind zeta functions}, Hexagon preprint \texttt{2610.00200v2}, October 12, 2026, \url{https://hexagonmath.org/2610.00200v2}.
+
+\bibitem{DavenportHeilbronn1936}
+H.~Davenport and H.~Heilbronn, \emph{On the zeros of certain Dirichlet series}, J.\ London Math.\ Soc.\ \textbf{11} (1936), 181--185 and 307--312.
+
+\bibitem{Deligne1974}
+P.~Deligne, \emph{La conjecture de Weil.~I}, Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{43} (1974), 273--307.
+
+\bibitem{DeligneRibet1980}
+P.~Deligne and K.~A.~Ribet, \emph{Values of abelian $L$-functions at negative integers over totally real fields}, Invent.\ Math.\ \textbf{59} (1980), 227--286.
+
+\bibitem{Dodson1984}
+B.~Dodson, \emph{The structure of Galois groups of CM-fields}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{283} (1984), no.~1, 1--32.
+
+\bibitem{Greither1992}
+C.~Greither, \emph{Class groups of abelian fields, and the main conjecture}, Ann.\ Inst.\ Fourier (Grenoble) \textbf{42} (1992), no.~3, 449--499.
+
+\bibitem{Gross1999}
+B.~H.~Gross, \emph{Algebraic modular forms}, Israel J.\ Math.\ \textbf{113} (1999), 61--93.
+
+\bibitem{HeathBrown1995}
+D.~R.~Heath-Brown, \emph{A mean value estimate for real character sums}, Acta Arith.\ \textbf{72} (1995), no.~3, 235--275.
+
+\bibitem{Hertaspace2026}
+Hertaspace, \emph{Independent verification of Alp\"oge's Lean formalization of RH and Dirichlet GRH}, GitHub repository, November 25, 2026, \url{https://github.com/Hertaspace/alpoge-rh-lean-verification}.
+
+\bibitem{Hooley1967}
+C.~Hooley, \emph{On Artin's conjecture}, J.\ Reine Angew.\ Math.\ \textbf{225} (1967), 209--220.
+
+\bibitem{Hu2026}
+B.~Hu, \emph{A seven-eighths zero-free half-plane for unitary Weil $L$-functions}, Hexagon preprint \texttt{2610.00216v2}, October 13, 2026, \url{https://hexagonmath.org/pdf/2610.00216v2}.
+
+\bibitem{Infatoshi2026}
+Infatoshi (E.~Arledge), \emph{Independent verification receipts for Alp\"oge's RH/GRH Lean formalization}, GitHub repository, November 2026, \url{https://github.com/Infatoshi/rh-verification-receipts}.
+
+\bibitem{Kato2004}
+K.~Kato, \emph{$p$-adic Hodge theory and values of zeta functions of modular forms}, Ast\'erisque \textbf{295} (2004), 117--290.
+
+\bibitem{LeanCommunityRH2026}
+Leanprover Community, \emph{riemann-hypothesis: Community cleanup of the 2026 Lean formalization of RH and Dirichlet GRH}, GitHub repository, November 2026, \url{https://github.com/leanprover-community/riemann-hypothesis}.
+
+\bibitem{Li1997}
+X.-J.~Li, \emph{The positivity of a sequence of numbers and the Riemann hypothesis}, J.\ Number Theory \textbf{65} (1997), no.~2, 325--333.
+
+\bibitem{MilneCM}
+J.~S.~Milne, \emph{Complex Multiplication}, course notes, version 0.00, 2020, \url{https://www.jmilne.org/math/CourseNotes/CM.pdf}.
+
+\bibitem{Rubinstein2026}
+M.~Rubinstein, \emph{Alp\"oge/Claude proof of the Generalized Riemann Hypothesis} (expository outlines and independent Lean/Comparator verification logs), University of Waterloo, November 21--27, 2026, \url{https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/}.
+
+\bibitem{Sernau2026}
+L.~Sernau et al.\ (Anthropic), \emph{grh-lean: GRH for Dirichlet $L$-functions in Lean~4} (readable and compact editions), GitHub repository, November 25, 2026, \url{https://github.com/lsernau/grh-lean}.
+
+\bibitem{Shimura1971}
+G.~Shimura, \emph{Introduction to the Arithmetic Theory of Automorphic Functions}, Publ.\ Math.\ Soc.\ Japan \textbf{11}, Princeton Univ.\ Press, 1971.
+
+\bibitem{Slijepcevic2026}
+S.~Slijep\v{c}evi\'c, \emph{Alp\"oge's proof of the Riemann hypothesis for Dirichlet $L$-functions}, preprint, November 27, 2026, \url{https://cantabpi.com/grh.pdf}.
+
+\bibitem{Sutherland2026}
+A.~V.~Sutherland, \emph{RH Lean proof: verification files}, MIT, November 21--27, 2026, \url{https://math.mit.edu/~drew/grh/}.
+
+\bibitem{Tate1950}
+J.~Tate, \emph{Fourier analysis in number fields and Hecke's zeta-functions}, Ph.D.\ thesis, Princeton University, 1950; reprinted in \emph{Algebraic Number Theory} (Cassels--Fr\"ohlich, eds.), 1967, 305--347.
+
+\bibitem{Voronin1975}
+S.~M.~Voronin, \emph{Theorem on the ``universality'' of the Riemann zeta-function}, Izv.\ Akad.\ Nauk SSSR Ser.\ Mat.\ \textbf{39} (1975), 475--486.
+
+\bibitem{Weil1948}
+A.~Weil, \emph{Sur les courbes alg\'ebriques et les vari\'et\'es qui s'en d\'eduisent}, Hermann, Paris, 1948.
+
+\bibitem{Weil1952}
+A.~Weil, \emph{Sur les ``formules explicites'' de la th\'eorie des nombres premiers}, Comm.\ S\'em.\ Math.\ Univ.\ Lund (1952), Tome Suppl\'ementaire, 252--265.
+
+\bibitem{Whidden2026}
+J.~Whidden, \emph{Robin-type criteria for Dirichlet, Dedekind, and automorphic Riemann hypotheses with formal proofs in Lean}, Hexagon preprint \texttt{2611.01174v1}, November 28, 2026, \url{https://hexagonmath.org/2611.01174v1}.
+
+\bibitem{Wiles1990}
+A.~Wiles, \emph{The Iwasawa conjecture for totally real fields}, Ann.\ of Math.\ (2) \textbf{131} (1990), no.~3, 493--540.
+
+\bibitem{Zhang2026}
+R.~Zhang, \emph{An exposition of Alp\"oge's proof of the Generalized Riemann Hypothesis for Dirichlet $L$-functions}, Hexagon preprint \texttt{2611.00809}, November 2026, \url{https://hexagonmath.org/pdf/2611.00809v1}.
+
+\end{thebibliography}
+
+\end{document}
