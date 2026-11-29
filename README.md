@@ -1,7 +1,7 @@
 # Base-Clock Spectra, Positivity Criteria, and the Abelian–Non-Abelian Frontier of GRH
 
 > **Preprint & Reproducible Computational Companion** (`November 28, 2026`)
-> Full 38-page mathematical preprint: [`base_clock_spectra_grh.pdf`](base_clock_spectra_grh.pdf) ([LaTeX source](base_clock_spectra_grh.tex))
+> Full 39-page mathematical preprint: [`base_clock_spectra_grh.pdf`](base_clock_spectra_grh.pdf) ([LaTeX source](base_clock_spectra_grh.tex))
 
 ## Overview
 
@@ -32,7 +32,7 @@ This work presents a self-contained analytical, structural, and computational au
 | **Prop. 8.14** | **Cluster-D Finite-Level Architecture for $H_{229}^+$:** 3-line No-Go Lemma (no non-abelian CM field is abelian over an imaginary quadratic base); exact 29-cone Shintani rational values ($L(-1,\rho_{229})=8$, $L(-3,\rho_{229})=10{,}664$, $L(-5,\rho_{229})=144{,}824{,}168$, `0` exact error); finite-level odd-prime Dasgupta–Kakde ($e=0$) + Shintani–Kummer descent eliminating Iwasawa theory, Hida families, and $p=2$ | `cluster_d_shintani_h229.py` |
 | **Rem. 8.15** | **Independent 15-Digit $q$-Series Audit, $X = 10^9$ Decay, & Totally Real $S_3/D_4$ Ceilings:** pure pentagonal $q$-series exposes 23 zeros in $[0,26]$ (including close doublet $\gamma_{15}=19.0977, \gamma_{16}=19.3290$); C99 sieve across $50{,}847{,}534$ primes quantifies $p^2$-bias (full $p^k$ mean error `0.00057` on $n \le 10$ at $10^9$); Route-B ceilings verified to $2\times 10^7$ on both $H_{229}^+$ and $H_{D_4}^+$ | `clock_sieve_1e9.c`, `independent_checks_1e9_lab.py` |
 | **Thm. 8.16** | **Four-Lock Code-Level Anatomy of Wall 1 & Tight-Frame Galois Obstruction:** 1-line Galois proof that NO nonzero diagonal tight frame exists on non-CM $E \supset L_3$ (`TightFrames.lean`), unique sparse equivariant matrix is indefinite $(2,1)$, positive-definite $G_{\mathrm{PHS}}$ is 100% dense and $p$-adically blind to $a_p=+2$ vs $-1$, $U(V)_\infty = U(n)^{f_0}\times GL_n(\mathbb{C})^{f_0}$ is non-compact, and `WeilData.im_pos` fails at split $\infty$ places — ruling out Path 1 while confirming an exact diagonal tight frame $G = 229\,I_3$ on Tier-1 CM $H_{229}^+$ | `wall1_tight_frame_obstruction_lab.py` |
-| **Thm. 8.17** | **Pure-$\mathbb{Q}$ Fixed-Level Cubic-Twist Formal Intertwiner & the Order-3 Zero-Slack Frontier:** $\Phi_m(T) = \exp_{E_{m^2}}(\log_{E_1}(T)) = m^{-1/3}[m^{1/3}]_{\widehat{E}_1}(T) \in \mathbb{Q}[[T]]$ (fixed conductor 108 for $m=2$) bypasses all four Wall-1 locks and produces exact integer jets $J_n = n!\,\Phi_m[n]$ with $v_p(J_n) = v_p(n!)$ iff $a_p(\rho_m)\in\{0,+2\}$ and $v_p(J_n)=0$ iff $a_p(\rho_m)=-1$ (`0/44` mismatches for $5 \le p \le 199$, plus $m=3,5,7$ to $p\le 109$); exact branch radius $R_\infty(\Phi_2) = 2^{1/3}/\sqrt{3} \approx 0.7274$ leaves a $+\frac{1}{3}n\log n$ meromorphic slack; Diophantine No-Go rules out binary order-2 entire functions on $S_3$, isolating **entire order $\rho=3$** as the minimal zero-slack lift matching $\Phi_2$'s exact $p$-adic profile | `wall1_cubic_intertwiner_lab.py`, `lead1_weight1_irregularity_probe.py` |
+| **Thm. 8.17** | **Pure-$\mathbb{Q}$ Fixed-Level Cubic-Twist Formal Intertwiner, All-Primes Honda Proof, & Three-Sided Order-3 Pincer:** $\Phi_m(T) = \exp_{E_{m^2}}(\log_{E_1}(T)) = m^{-1/3}[m^{1/3}]_{\widehat{E}_1}(T) \in \mathbb{Q}[[T]]$ (fixed conductor 108 for $m=2$) bypasses all four Wall-1 locks; **proved for all primes $p \nmid 6m$** via Honda / Lubin–Tate theory (verified with `0` mismatches across all `9,590` primes $5 \le p \le 10^5$, exact $\Phi_2$ to $N=301$ checking supersingular $p=5,11,17$ past $5^3,11^2,17^2$): $\Phi_m \in \mathbb{Z}_p[[T]]$ iff $m$ is a cube mod $p$ ($a_p=0$ supersingular or $a_p=+2$ ordinary split), and $R_p(\Phi_m)=p^{-1/(p-1)}$ with $v_p(\Phi_m[p])=-1$ iff $a_p=-1$; exact branch radius $R_\infty=2^{1/3}/\sqrt{3}$ and Hankel check $H_k(\Phi_2)$ ($k \le 15$) leave $+\frac{1}{3}n\log n$ slack, and the **Three-Sided Order-3 Pincer** (Diophantine binary order-2 No-Go + Dwork–André linear-ODE rigidity + Appell–Humbert degree-2 ceiling) pinpoints the exact remaining obstruction | `wall1_cubic_intertwiner_lab.py`, `hunt_honda_and_hankel_probe.py`, `lead1_weight1_irregularity_probe.py` |
 
 ---
 
@@ -63,6 +63,7 @@ Run any (or all) of the eight self-contained verification laboratories:
 | `python3 wall1_tight_frame_obstruction_lab.py` | `wall1_four_locks.png` | Four-Lock Wall-1 audit (`TightFrames.lean` 1-line Galois obstruction, indefinite $(2,1)$ sparse matrix, Fourier-basis $a_p$-blindness of $G_{\mathrm{PHS}}$, exact $229\,I_3$ tight frame on $H_{229}^+$, Locks 2–4) |
 | `python3 lead1_weight1_irregularity_probe.py` | *(console audit)* | Weight-1 Maass–Shimura derivative blindness at $w = i/\sqrt{3}$ ($m \le 60$) vs.\ exact $U_p$-unipotent Jordan transition on $W_p \subset S_1(\Gamma_1(108p))$ (`0` mismatches for $p \le 150$) |
 | `python3 wall1_cubic_intertwiner_lab.py` | `wall1_cubic_intertwiner_frontier.png` | Fixed-level pure-$\mathbb{Q}$ formal intertwiner $\Phi_m(T) = \exp_{E_{m^2}}(\log_{E_1}(T))$ to $N=199$ (`0/44` mismatches for $m=2$, plus $m=3,5,7$), exact branch radius $R_\infty = 2^{1/3}/\sqrt{3}$, $+\frac{1}{3}n\log n$ budget, and Order-3 Diophantine Zero-Slack Classification |
+| `python3 hunt_honda_and_hankel_probe.py` | *(console audit)* | Exact Honda congruence check across all `9,590` primes $5 \le p \le 10^5$ (`0` mismatches), exact $\Phi_2(T)$ to $N=301$ (supersingular $p=5,11,17$ past $5^3,11^2,17^2$), and $k\times k$ Hankel determinant Pólya–Szegő capacity audit ($k \le 15$) |
 
 ---
 
@@ -96,7 +97,7 @@ pdflatex base_clock_spectra_grh.tex
 pdflatex base_clock_spectra_grh.tex
 ```
 
-The manuscript compiles with **0 warnings, 0 overfulls, 0 underfulls, and 0 errors** (38 pages).
+The manuscript compiles with **0 warnings, 0 overfulls, 0 underfulls, and 0 errors** (39 pages).
 
 ---
 
