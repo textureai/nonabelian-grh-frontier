@@ -971,10 +971,33 @@ Across all $803$ files ($477{,}124$ lines) of \path{grh/src/}:
 \item \emph{(Zero hidden Wall~3.)} \path{New/Spanning/} ($91$ files, $59{,}251$ lines) has \textbf{zero} cyclotomic or Dirichlet hits; \path{New/Determinant/} ($33$ files) and \path{New/OneLift/} ($24$ files) have zero structural abelian dependencies; \path{IsAbelianGalois} appears only twice (\path{FieldsAndPlaces.lean:244, 246}); \path{CommGroup} is never placed on any Galois group; and \path{toCycloField} / \path{algebraMap_mem_cycloField} appear in only $5$ files total. The two newly surfaced local crystalline call sites (\path{LocalLoss/Basic.lean:151} $\to$ \path{CrystallineDefect.lean:238, 298}) dissolve directly via unramifiedness at $\ell \nmid D_{H^+} q_1 d$ and Chebotarev complete splitting in $H^+$ (density $\frac{1}{6\varphi(q_1 d)}$).
 \item \emph{(Prime-discriminant Hilbert-class-field simplification $H_{229}^+$.)} Replacing $H_{148}^+$ ($\operatorname{disc} = 148 = 2^2\cdot 37$, overlapping $2 \mid q_0 = 18480$) by the totally real $S_3$ splitting field $H_{229}^+$ of $x^3 - 4x - 1$ (prime discriminant $+229$, $\gcd(229, 18480) = 1$, everywhere unramified Hilbert class field of $\Q(\sqrt{229})$ with $h(\Q(\sqrt{229})) = 3$) forces $\mathcal{O}_{E_s} = \mathcal{O}_{H_{229}^+} \otimes_\Z \mathcal{O}_{K(\zeta_{q_1})}$ and yields an exact, ramification-disjoint purely imaginary different generator $\delta_{E_s} = \sqrt{229}\,\delta_{K(\zeta_{q_1})}$ for \path{PrimeDecomposition.lean}. Its Deligne--Ribet Klingen--Siegel integer is $\{2,3\}$-smooth:
 \[
-L(-1, \chi_{229}) = -162, \quad L(-1, \rho_{229}) = 8\;(\text{diff } 9.74\times 10^{-9}), \quad w_2(H_{229}^+)\,\zeta_{H_{229}^+}(-1) = 20{,}736 = 2^8{\cdot}3^4,
+L(-1, \chi_{229}) = -162, \quad L(-1, \rho_{229}) = 8, \quad w_2(H_{229}^+)\,\zeta_{H_{229}^+}(-1) = 20{,}736 = 2^8{\cdot}3^4,
 \]
-and Heath-Brown's $GL_2$ quadratic mean-square ratio on $L(\tfrac{1}{2}+it, \rho_{229}\otimes\chi_{-d})$ remains uniformly bounded at $\mathrm{MeanSq}/\mathrm{Diag} \in [0.396, 0.541]$ across $X \in [60, 960]$.
+(verified to $9.74\times 10^{-9}$), and Heath-Brown's $GL_2$ quadratic mean-square ratio on $L(\tfrac{1}{2}+it, \rho_{229}\otimes\chi_{-d})$ remains uniformly bounded at $\mathrm{MeanSq}/\mathrm{Diag} \in [0.396, 0.541]$ across $X \in [60, 960]$.
 \item \emph{(Shapiro reduction of \path{OddSha.lean}.)} Under $\Gal(E_s/E_s^{\mathrm{ab}}) \cong S_3$, for every prime $\ell > 3$, $\operatorname{Sha}^1_{\mathrm{odd}}(E_s, O/\ell^\nu(-e))$ splits into $\mathbf{1} \oplus \chi_{229} \oplus \rho_{229}$. The first two summands clear verbatim via the existing \path{Lib/Cyclotomic/OddSha.lean}, isolating the \emph{single} remaining Tier-1 arithmetic input to bounding the $\psi_{229}$-isotypic component over the fixed real quadratic field $\Q(\sqrt{229})$.
+\end{enumerate}
+\end{proposition}
+
+Inspecting all four supporting modules of \path{Lib/Cyclotomic/} (\path{Voronoi.lean}, \path{Stickelberger.lean}, \path{Kolyvagin/DerivativeCocycles.lean}, and \path{ReciprocityComponentBounds.lean}, totaling $3{,}760$ lines) pins down the sharpest possible finite-level architecture for this remaining $\psi_{229}$-component (verified in exact rational arithmetic in \path{cluster_d_shintani_h229.py}):
+
+\begin{proposition}[Cluster-D Architecture for $H_{229}^+$]\label{prop:cluster_d_h229}
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{(No imaginary-quadratic shortcut.)} If $E/\Q$ is a finite Galois CM field and $K_0 \subset E$ is an imaginary quadratic subfield with $E/K_0$ abelian, then $E/\Q$ is \textbf{abelian} (since $c \in Z(\Gal(E/\Q))$ and $c \notin \Gal(E/K_0)$ of index~$2$ force $\Gal(E/\Q) = \Gal(E/K_0) \times \langle c \rangle$). Hence CM elliptic units over an imaginary quadratic base cannot bypass Hilbert's $12$th problem for any non-abelian Tier-1 CM field; every abelian-over-quadratic non-abelian CM field must sit over a \emph{real quadratic} base such as $F = \Q(\sqrt{229})$.
+\item \emph{(Exact Shintani $2$-cone replacement for \texttt{Voronoi.lean}.)} For $F = \Q(\sqrt{229})$ (fundamental unit $\varepsilon = \frac{15+\sqrt{229}}{2}$ of norm $-1$, totally positive unit $\varepsilon_+ = \frac{227+15\sqrt{229}}{2}$, narrow class number $h^+ = h = 3$), the Hirzebruch--Jung minus-continued-fraction decomposition yields $29$ rational $2$-cones across the three ideal classes ($[17, 2^{14}]$, $[6,2,3,2,2,2,4]$, $[4,2,2,2,3,2,6]$). Shintani's Bernoulli-polynomial formula~\cite{Shintani1976} evaluates every special value in exact rational arithmetic without Hilbert modular forms:
+\[
+\begin{array}{c|cc|c}
+e & \zeta(C_{\mathrm{prin}}, -e) & \zeta(C_{\mathfrak{p}_3}, -e) & L(-e, \rho_{229}) = \zeta(C_{\mathrm{prin}},-e) - \zeta(C_{\mathfrak{p}_3},-e) \\ \hline
+1 & 59/6 & 11/6 & 8 = 2^3 \quad (\zeta_F(-1) = 27/2) \\
+3 & 649{,}063/60 & 9{,}223/60 & 10{,}664 = 2^3 \cdot 31 \cdot 43 \\
+5 & 18{,}274{,}129{,}649/126 & 26{,}284{,}481/126 & 144{,}824{,}168 = 2^3 \cdot 131 \cdot 138{,}191
+\end{array}
+\]
+\item \emph{(Eliminating Iwasawa theory, Hida families, and $p = 2$ from \texttt{OddSha.lean}.)} Because \path{OddSha.lean} handles all small primes $\ell \le N + t + 3$ (including $\ell = 2, 3$) via elementary ray-class generator counts and requires only a finite-level upper bound $\operatorname{length}_O(\operatorname{Sha}^1_{\mathrm{odd}}) \le v_O(X)$, passing to the finite cyclotomic layer $H_\nu := E_s(\mu_{\ell^\nu})$ for large odd $\ell > N + t + 3$ kills the Tate twist $\operatorname{cyc}^{-e} \bmod \ell^\nu$, injects $\operatorname{Sha}^1_{\mathrm{odd}}(E_s, O/\ell^\nu(-e))^{\psi_{229}\chi}$ into the $\psi_{229}\chi\omega^e$-eigenspace of $\operatorname{Hom}(\operatorname{Cl}(H_\nu)[\ell^\nu], O/\ell^\nu)$, and bounds its length uniformly in $\nu$ by combining (a)~the finite-level odd-prime ($e = 0$, weight~$2$) Brumer--Stark Fitting-ideal theorem of Dasgupta--Kakde~\cite{DasguptaKakde2023} over the fixed real quadratic field $F = \Q(\sqrt{229})$ with (b)~the elementary finite-level Shintani--Kummer congruence
+\[
+L_{F,S}(0, \psi_{229}^{-1}\chi^{-1}\omega^{-e})
+\;\equiv\;
+\prod_{\mathfrak{l}\mid\ell}\bigl(1 - \psi_{229}^{-1}(\mathfrak{l})\chi^{-1}(\mathfrak{l})N\mathfrak{l}^e\bigr)\,L_F(-e,\psi_{229}^{-1}\chi^{-1}) \pmod{\ell^\nu}.
+\]
 \end{enumerate}
 \end{proposition}
 
@@ -1032,6 +1055,9 @@ S.~D.~Cohen and R.~W.~K.~Odoni, \emph{Galois groups associated with CM-fields, s
 \bibitem{CuretonThorner2026}
 D.~Cureton and J.~Thorner, \emph{A quasi-Riemann hypothesis for Dedekind zeta functions}, Hexagon preprint \texttt{2610.00200v2}, October 12, 2026, \url{https://hexagonmath.org/2610.00200v2}.
 
+\bibitem{DasguptaKakde2023}
+S.~Dasgupta and M.~Kakde, \emph{On the Brumer--Stark conjecture}, Ann.\ of Math.\ (2) \textbf{197} (2023), no.~1, 289--388.
+
 \bibitem{DavenportHeilbronn1936}
 H.~Davenport and H.~Heilbronn, \emph{On the zeros of certain Dirichlet series}, J.\ London Math.\ Soc.\ \textbf{11} (1936), 181--185 and 307--312.
 
@@ -1085,6 +1111,9 @@ L.~Sernau et al.\ (Anthropic), \emph{grh-lean: GRH for Dirichlet $L$-functions i
 
 \bibitem{Shimura1971}
 G.~Shimura, \emph{Introduction to the Arithmetic Theory of Automorphic Functions}, Publ.\ Math.\ Soc.\ Japan \textbf{11}, Princeton Univ.\ Press, 1971.
+
+\bibitem{Shintani1976}
+T.~Shintani, \emph{On evaluation of zeta functions of totally real algebraic number fields at non-positive integers}, J.\ Fac.\ Sci.\ Univ.\ Tokyo Sect.\ IA Math.\ \textbf{23} (1976), no.~2, 393--417.
 
 \bibitem{Slijepcevic2026}
 S.~Slijep\v{c}evi\'c, \emph{Alp\"oge's proof of the Riemann hypothesis for Dirichlet $L$-functions}, preprint, November 27, 2026, \url{https://cantabpi.com/grh.pdf}.

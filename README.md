@@ -29,6 +29,7 @@ This work presents a self-contained analytical, structural, and computational au
 | **Prop. 8.10** | **PHS $A_{p-1}$-Block Decomposition & `TwistedLattice.conjAut` Compatibility:** $H_{\mathrm{PHS}}(L_p) = \bigoplus_{k=0}^{p-1} p \cdot 2^{2k/p}(pI_{p-1}-J_{p-1})$, $\det = 2^{(p-1)^2}p^{p(2p-3)}$ (verified to $10^{-13}$–$10^{-16}$ for $p=3,5,7$), and `TwistedLattice.lean` passes on $L_3$ (`ratio = 0.4422 < 1`) | `hyperbolic_unit_phs_lab.py` |
 | **Thm. 8.11 & Cor. 8.12** | **Hyperbolic Unit Collapse & Trilemma:** explicit witness unit $v = u_2/u_3 \in U(1)_{L_3/K_3}(\mathcal{O}_{K_3})$ splits into non-torsion Hopf $S^1$ ($|\tau_0(v)|=1$) and hyperbolic ray $\mathbb{R}^\times$ ($|\tau_2(v)| = u_1^{3/2} \approx 7.546$), equalizing algebraic weights across all places and yielding the **Algebraic–Analytic–Arakelov Trilemma** for $p=3$ | `hyperbolic_unit_phs_lab.py` |
 | **Prop. 8.13** | **Exhaustive 803-File Audit & Prime-Discriminant Target $H_{229}^+$:** zero hidden Wall 3 across all 803 files (477,124 lines) of `lsernau/grh-lean`; $H_{229}^+$ ($x^3-4x-1$, disc $+229$ prime, $\gcd(229,18480)=1$, Hilbert class field of $\mathbb{Q}(\sqrt{229})$) gives $\delta_{E_s}=\sqrt{229}\,\delta_{K(\zeta_{q_1})}$, $\{2,3\}$-smooth Klingen–Siegel integer $w_2\zeta_{H_{229}^+}(-1)=20{,}736$, Heath-Brown `MeanSq/Diag ∈ [0.396, 0.541]`, and isolates the single $\psi_{229}$ Shapiro summand in `OddSha` | `audit_grh_lean_803.py`, `hardened_artin_clocks_lab.py` |
+| **Prop. 8.14** | **Cluster-D Finite-Level Architecture for $H_{229}^+$:** 3-line No-Go Lemma (no non-abelian CM field is abelian over an imaginary quadratic base); exact 29-cone Shintani rational values ($L(-1,\rho_{229})=8$, $L(-3,\rho_{229})=10{,}664$, $L(-5,\rho_{229})=144{,}824{,}168$, `0` exact error); finite-level odd-prime Dasgupta–Kakde ($e=0$) + Shintani–Kummer descent eliminating Iwasawa theory, Hida families, and $p=2$ | `cluster_d_shintani_h229.py` |
 
 ---
 
@@ -54,6 +55,7 @@ Run any (or all) of the eight self-contained verification laboratories:
 | `python3 hyperbolic_unit_phs_lab.py` | `hyperbolic_unit_phs_e8.png` | Witness unit $v = u_2/u_3$, $A_2$ hexagonal unit lattice (`4.44e-16`), $H_{\mathrm{PHS}}(L_p)$ ($p=3,5,7$), $E_8$ split, `TwistedLattice.conjAut` |
 | `python3 hardened_artin_clocks_lab.py` | `hardened_artin_clocks.png` | $X = 10^8$ clock hardening (`22/22` zeros), 6-field $S_3$ benchmark, $H_{229}^+$ (`w_2 ζ(-1) = 20,736`, HB `[0.396, 0.541]`), Route-B injected zeros, $p=5,7$ clocks |
 | `python3 audit_grh_lean_803.py <path>` | *(console audit)* | Exhaustive 803-file (477,124-line) static dependency audit of `lsernau/grh-lean` (`grh/src/`) confirming zero Wall 3 |
+| `python3 cluster_d_shintani_h229.py` | *(console audit)* | No-Go Lemma (CM over imag. quad.), exact 29-cone Shintani `Fraction` values ($L(-1,-3,-5,\rho_{229})$ = `8`, `10664`, `144824168`), Cluster-D descent |
 
 ### Compiling the Preprint
 
