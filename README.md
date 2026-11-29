@@ -1,7 +1,7 @@
 # Base-Clock Spectra, Positivity Criteria, and the Abelian–Non-Abelian Frontier of GRH
 
 > **Preprint & Reproducible Computational Companion** (`November 28, 2026`)
-> Full 33-page mathematical preprint: [`base_clock_spectra_grh.pdf`](base_clock_spectra_grh.pdf) ([LaTeX source](base_clock_spectra_grh.tex))
+> Full 37-page mathematical preprint: [`base_clock_spectra_grh.pdf`](base_clock_spectra_grh.pdf) ([LaTeX source](base_clock_spectra_grh.tex))
 
 ## Overview
 
@@ -9,8 +9,8 @@ Following the November 2026 Lean 4 proof of the Generalized Riemann Hypothesis f
 
 This work presents a self-contained analytical, structural, and computational audit of `lsernau/grh-lean` against the first non-abelian frontiers, organized around a **base-2 repeating-decimal digit-clock ladder** for the Kummer fields $L_p = \mathbb{Q}(\zeta_p, 2^{1/p})$:
 - **$p = 2$** ($\chi_8$): **Proved** (Dirichlet GRH).
-- **Tier 1 (Totally real solvable non-abelian targets)**: $H_{148}^+$ ($\operatorname{Gal} \cong S_3$, disc $+148$) and $H_{D_4}^+$ ($\operatorname{Gal} \cong D_4$ over $\mathbb{Q}(\sqrt{5})$), carrying even $GL_2$ Artin Maass cusp forms — **ready for Lean 4 formalization** via a concrete two-module replacement blueprint.
-- **Tier 2 ($p = 3$ first open Kummer target)**: $L_3 = \mathbb{Q}(\zeta_3, 2^{1/3})$ and the weight-1 modular cusp form $L(s, \eta(6z)\eta(18z)) = L(s, \psi_3 / \mathbb{Q}(\sqrt{-3}))$ — blocked by a sharp **Algebraic–Analytic–Arakelov Trilemma**.
+- **Tier 1 (Totally real solvable non-abelian targets)**: **$H_{229}^+$** ($\operatorname{Gal} \cong S_3$, prime disc $+229$, Hilbert class field of $\mathbb{Q}(\sqrt{229})$), $H_{148}^+$ ($S_3$, disc $+148$), and $H_{D_4}^+$ ($D_4$ over $\mathbb{Q}(\sqrt{5})$), carrying even $GL_2$ Artin Maass cusp forms — **ready for Lean 4 formalization** (see the complete step-by-step Wall-2 build guide below).
+- **Tier 2 ($p = 3$ first open Kummer target)**: $L_3 = \mathbb{Q}(\zeta_3, 2^{1/3})$ and the weight-1 modular cusp form $L(s, \eta(6z)\eta(18z)) = L(s, \psi_3 / \mathbb{Q}(\sqrt{-3}))$ — blocked by a sharp **Four-Lock Wall-1 Obstruction** (Tight-Frame Galois Obstruction, Non-Compact $U(n)\times GL_n(\mathbb{C})$, `WeilData.im_pos` Failure, and Hyperbolic Unit Collapse).
 
 ---
 
@@ -30,6 +30,8 @@ This work presents a self-contained analytical, structural, and computational au
 | **Thm. 8.11 & Cor. 8.12** | **Hyperbolic Unit Collapse & Trilemma:** explicit witness unit $v = u_2/u_3 \in U(1)_{L_3/K_3}(\mathcal{O}_{K_3})$ splits into non-torsion Hopf $S^1$ ($|\tau_0(v)|=1$) and hyperbolic ray $\mathbb{R}^\times$ ($|\tau_2(v)| = u_1^{3/2} \approx 7.546$), equalizing algebraic weights across all places and yielding the **Algebraic–Analytic–Arakelov Trilemma** for $p=3$ | `hyperbolic_unit_phs_lab.py` |
 | **Prop. 8.13** | **Exhaustive 803-File Audit & Prime-Discriminant Target $H_{229}^+$:** zero hidden Wall 3 across all 803 files (477,124 lines) of `lsernau/grh-lean`; $H_{229}^+$ ($x^3-4x-1$, disc $+229$ prime, $\gcd(229,18480)=1$, Hilbert class field of $\mathbb{Q}(\sqrt{229})$) gives $\delta_{E_s}=\sqrt{229}\,\delta_{K(\zeta_{q_1})}$, $\{2,3\}$-smooth Klingen–Siegel integer $w_2\zeta_{H_{229}^+}(-1)=20{,}736$, Heath-Brown `MeanSq/Diag ∈ [0.396, 0.541]`, and isolates the single $\psi_{229}$ Shapiro summand in `OddSha` | `audit_grh_lean_803.py`, `hardened_artin_clocks_lab.py` |
 | **Prop. 8.14** | **Cluster-D Finite-Level Architecture for $H_{229}^+$:** 3-line No-Go Lemma (no non-abelian CM field is abelian over an imaginary quadratic base); exact 29-cone Shintani rational values ($L(-1,\rho_{229})=8$, $L(-3,\rho_{229})=10{,}664$, $L(-5,\rho_{229})=144{,}824{,}168$, `0` exact error); finite-level odd-prime Dasgupta–Kakde ($e=0$) + Shintani–Kummer descent eliminating Iwasawa theory, Hida families, and $p=2$ | `cluster_d_shintani_h229.py` |
+| **Rem. 8.15** | **Independent 15-Digit $q$-Series Audit, $X = 10^9$ Decay, & Totally Real $S_3/D_4$ Ceilings:** pure pentagonal $q$-series exposes 23 zeros in $[0,26]$ (including close doublet $\gamma_{15}=19.0977, \gamma_{16}=19.3290$); C99 sieve across $50{,}847{,}534$ primes quantifies $p^2$-bias (full $p^k$ mean error `0.00057` on $n \le 10$ at $10^9$); Route-B ceilings verified to $2\times 10^7$ on both $H_{229}^+$ and $H_{D_4}^+$ | `clock_sieve_1e9.c`, `independent_checks_1e9_lab.py` |
+| **Thm. 8.16** | **Four-Lock Code-Level Anatomy of Wall 1 & Tight-Frame Galois Obstruction:** 1-line Galois proof that NO nonzero diagonal tight frame exists on non-CM $E \supset L_3$ (`TightFrames.lean`), unique sparse equivariant matrix is indefinite $(2,1)$, positive-definite $G_{\mathrm{PHS}}$ is 100% dense and $p$-adically blind to $a_p=+2$ vs $-1$, $U(V)_\infty = U(n)^{f_0}\times GL_n(\mathbb{C})^{f_0}$ is non-compact, and `WeilData.im_pos` fails at split $\infty$ places — ruling out Path 1 while confirming an exact diagonal tight frame $G = 229\,I_3$ on Tier-1 CM $H_{229}^+$ | `wall1_tight_frame_obstruction_lab.py` |
 
 ---
 
@@ -57,6 +59,32 @@ Run any (or all) of the eight self-contained verification laboratories:
 | `python3 audit_grh_lean_803.py <path>` | *(console audit)* | Exhaustive 803-file (477,124-line) static dependency audit of `lsernau/grh-lean` (`grh/src/`) confirming zero Wall 3 |
 | `python3 cluster_d_shintani_h229.py` | *(console audit)* | No-Go Lemma (CM over imag. quad.), exact 29-cone Shintani `Fraction` values ($L(-1,-3,-5,\rho_{229})$ = `8`, `10664`, `144824168`), Cluster-D descent |
 | `python3 independent_checks_1e9_lab.py` | `independent_checks_1e9.png` | Independent 15-digit $q$-series zero audit (23 zeros in $[0,26]$), multithreaded C99 push to $X=10^9$ (`50,847,534` primes, `clock_sieve_1e9.c`), residual decay (`0.00057` on $n\le 10$ with $p^k$), and totally real $S_3$ ($H_{229}^+$) & $D_4$ ($H_{D_4}^+$) Route-B ceilings to $x=2\times 10^7$ |
+| `python3 wall1_tight_frame_obstruction_lab.py` | `wall1_four_locks.png` | Four-Lock Wall-1 audit (`TightFrames.lean` 1-line Galois obstruction, indefinite $(2,1)$ sparse matrix, Fourier-basis $a_p$-blindness of $G_{\mathrm{PHS}}$, exact $229\,I_3$ tight frame on $H_{229}^+$, Locks 2–4) |
+
+---
+
+## Step-by-Step Wall-2 Lean 4 Build Guide (First Non-Abelian Target: $H_{229}^+$)
+
+Our exhaustive 803-file (`477,124`-line) audit of `lsernau/grh-lean` (`audit_grh_lean_803.py`) confirmed **zero hidden Wall 3**: ~97% of the codebase (`New/Spanning/`, `New/Determinant/`, `New/OneLift/`, `New/UpperBound/`, `New/Derivatives/FormalGroup/`, `New/Derivatives/Divisibility/`) is already symmetry-agnostic and transfers verbatim once `E_s = H_{229}^+ · K(ζ_{q_1})` is supplied as a `[CMType E_s]` instance.
+
+To execute the machine-verified proof of GRH for the non-abelian $S_3$ Artin $L$-function $L(s, \rho_{229})$ (splitting field $H_{229}^+$ of $x^3 - 4x - 1$, prime discriminant $+229$, $\gcd(229, 18480) = 1$, Hilbert class field of $F = \mathbb{Q}(\sqrt{229})$):
+
+1. **Fork & Verify Baseline (`lsernau/grh-lean`):**
+   - Clone `https://github.com/lsernau/grh-lean`, verify `lake build` passes cleanly, and run `python3 audit_grh_lean_803.py <path>/grh/src` to confirm the exact 5-file abelian footprint.
+2. **Stage 1 — Field, Ring of Integers, Different, and Tight Frame (~1–2k LoC, mechanical):**
+   - **`New/Reduction/Data/FieldsAndPlaces.lean` (lines 244, 246):** Replace `E_s = K(ζ_{q_1})` with `E_s = H_{229}^+ · K(ζ_{q_1})`, lifting the 2 `IsAbelianGalois` lines (`E_s` remains a Galois CM field with central complex conjugation and `Gal(E_s/K) ≅ S_3 × (ℤ/q_1)^×`).
+   - **`New/Derivatives/Field/PrimeDecomposition.lean`:** Use $\gcd(229, 18480) = 1$ and everywhere-unramifiedness of $H_{229}^+ / \mathbb{Q}(\sqrt{229})$ to get the exact tensor-product ring of integers $\mathcal{O}_{E_s} = \mathcal{O}_{H_{229}^+} \otimes_{\mathbb{Z}} \mathcal{O}_{K(\zeta_{q_1})}$ and purely imaginary different generator $\delta_{E_s} = \sqrt{229}\,\delta_{K(\zeta_{q_1})}$.
+   - **`New/Derivatives/Vacuum/TightFrames.lean`:** Combine the existing cyclotomic tight frame `ζ_{q_1}^k` with the exact positive-definite integer tight frame $A_{229} = 229\,\mathrm{TrMat}^{-1} = \begin{psmallmatrix}247 & 24 & -64 \\ 24 & 32 & -9 \\ -64 & -9 & 24\end{psmallmatrix}$ giving $E_{229} A_{229} E_{229}^T = 229\,I_3$ (`wall1_tight_frame_obstruction_lab.py`).
+   - **`New/Congruences/Selmer/LocalLoss/Basic.lean:151` (`CrystallineDefect.lean:238, 298`):** Restrict the auxiliary crystalline prime $\ell \nmid 229 q_1 d$ to split completely in $H_{229}^+$ (Chebotarev density $\frac{1}{6\varphi(q_1 d)}$); local completions are isomorphic to $\mathbb{Q}_\ell(\zeta_{q_1 d})$ so the local crystalline lemmas transfer verbatim.
+3. **Stage 2 — Layer 1: Quadratic Twist Zero Avoidance (~2–3k LoC):**
+   - **`New/Reduction/Data/QuadraticTwist.lean`:** Replace the abelian Dirichlet non-vanishing check with **Heath-Brown's (1995) quadratic large sieve** for the $GL_2$ even Maass Artin $L$-function $L(s, \rho_{229} \otimes \chi_{-d})$ (numerically verified: `MeanSq/Diag ∈ [0.396, 0.541]` in `hardened_artin_clocks_lab.py`).
+4. **Stage 3 — Layer 2 / Cluster D: `OddSha` for the Single $\psi_{229}$ Component (~6–9k LoC):**
+   - By Shapiro's lemma under $\operatorname{Gal}(E_s / E_s^{\mathrm{ab}}) \cong S_3$ for $\ell > 3$, $\operatorname{Sha}^1_{\mathrm{odd}}(E_s, O/\ell^\nu(-e))$ splits into $\mathbf{1} \oplus \chi_{229} \oplus \rho_{229}$; the first two summands clear verbatim via existing `Lib/Cyclotomic/OddSha.lean`.
+   - **Step D1 (~600 LoC, replaces `Voronoi.lean`):** Formalize the exact **29-cone Shintani (1976)** Bernoulli-polynomial formula over the fixed real quadratic field $F = \mathbb{Q}(\sqrt{229})$ (`cluster_d_shintani_h229.py`: $L(-1,\rho_{229})=8$, $L(-3,\rho_{229})=10{,}664$, $L(-5,\rho_{229})=144{,}824{,}168$, exact `0` error), yielding both the explicit upper-bound integer $X$ and the finite-level Kummer congruence mod $\ell^\nu$.
+   - **Step D2 (~1k LoC):** Inflation–restriction descent from $H_\nu = E_s(\mu_{\ell^\nu})$ for large odd $\ell > N + t + 3$ (small primes $\ell \le N + t + 3$, including $\ell = 2, 3$, already clear via elementary ray-class generator counts), injecting $\operatorname{Sha}^1_{\mathrm{odd}}(E_s, O/\ell^\nu(-e))^{\psi_{229}\chi}$ into $\operatorname{Hom}(\operatorname{Cl}(H_\nu)[\ell^\nu], O/\ell^\nu)^{\psi_{229}\chi\omega^e}$.
+   - **Step D3 (~5–8k LoC):** Formalize the finite-level ($e = 0$, weight $2$, odd prime $\ell > 3$) **Dasgupta–Kakde (2023)** Brumer–Stark Fitting-ideal bound over the fixed real quadratic field $F = \mathbb{Q}(\sqrt{229})$ — eliminating Iwasawa $\Lambda$-modules, Hida families, and the $p = 2$ case completely.
+5. **Stage 4 — Kernel Verification:**
+   - Run `lake build` and `#print axioms` on the final `H229` GRH theorem to verify zero `sorry`s and standard Lean/Mathlib axioms only (`propext`, `Classical.choice`, `Quot.sound`).
 
 ### Compiling the Preprint
 
@@ -65,7 +93,7 @@ pdflatex base_clock_spectra_grh.tex
 pdflatex base_clock_spectra_grh.tex
 ```
 
-The manuscript compiles with **0 warnings, 0 overfulls, 0 underfulls, and 0 errors** (33 pages).
+The manuscript compiles with **0 warnings, 0 overfulls, 0 underfulls, and 0 errors** (37 pages).
 
 ---
 

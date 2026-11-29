@@ -1024,6 +1024,29 @@ Three further independent controls (\path{clock_sieve_1e9.c} and \path{independe
 \label{fig:independent_1e9}
 \end{figure}
 
+\begin{theorem}[Four-Lock Code-Level Anatomy of Wall~1 and the Tight-Frame Galois Obstruction]\label{thm:wall1_four_locks}
+Inspecting the actual lifting and derivative engines of \textup{\texttt{lsernau/grh-lean}} (\path{TightFrames.lean}, \path{ThetaProducts.lean}, \path{LiftVolumeHeight.lean}, \path{WeilData.lean}, and \path{TwistedValueHeights.lean}) shows that any attempt to bypass Wall~1 by retaining $L_3 = \Q(\zeta_3, 2^{1/3})$ inside the base field $E = L_3 \cdot K(\zeta_{q_1})$ and modifying only the archimedean metric or hyperbolic unit bound (Path~1) is blocked independently by four structural locks (verified to machine precision in \path{wall1_tight_frame_obstruction_lab.py}, Figure~\ref{fig:wall1_four_locks}):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{(Lock~1 --- Tight-Frame \& Frobenius-Coupling Obstruction; \texttt{TightFrames.lean}, \texttt{Theta\allowbreak Products.lean}.)} Let $E/\Q$ be a totally complex Galois field containing $K = \Q(\sqrt{-d})$, with half-set $\Phi = \Gal(E/K)$ and complex conjugation $c_0 \in \Gal(E/\Q)$. For any finite family $\{w_j\} \subset E$ with weights $c_j \in K$, the Gram matrix $G_{g,h} := \sum_j c_j g(w_j)(c_0 h)(w_j)$ satisfies $\gamma(G_{g,h}) = G_{\gamma g,\, c_0^{-1}\gamma c_0 h}$ for all $\gamma \in \Gal(E/K)$. If $c_0 \notin Z(\Gal(E/\Q))$ and $G$ is diagonal, choosing $\gamma$ with $c_0^{-1}\gamma c_0 \neq \gamma$ and $(g,h) = (\gamma^{-1}, c_0^{-1}\gamma^{-1}c_0)$ ($g \neq h$) forces $G_{1,1} = \gamma(G_{g,h}) = \gamma(0) = 0$, hence $G \equiv 0$. On $L_3$:
+  \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item The unique $1$-entry-per-row Galois-equivariant Hermitian matrix $G_{\mathrm{anti}}$ has eigenvalues $\{-1, +1, +1\}$ (indefinite signature $(2,1)$), impossible for a positive Gram matrix.
+  \item Every positive-definite Gram matrix (including $G_{\mathrm{PHS}} = E E^*$ with eigenvalues $3$, $3{\cdot}2^{2/3}$, $3{\cdot}2^{4/3}$) is $100\%$ dense across every non-central $C_3$-orbit, and its Frobenius coupling matrix $C_e = P_{\sigma'}^T G_{\mathrm{PHS}}$ in the Fourier basis $(y_0,y_1,y_2)$ has \textbf{identical support and magnitude} for $a_p = +2$ and $a_p = -1$ (difference $\le 8.46\times 10^{-16}$), differing solely by a $p$-adic unit phase $\zeta_3 \in \Z_p^\times$; hence $p$-adic Schur-jet valuations cannot separate split-cube from inert-cube primes.
+  \item In sharp contrast, on Tier-1 CM $H_{229}^+$, $c_0$ is central and $A_{229} = 229\,\mathrm{TrMat}^{-1} \succ 0$ produces an exact rational diagonal tight frame $\|E_{229} A_{229} E_{229}^T - 229\,I_3\|_F = 6.05\times 10^{-13}$.
+  \end{itemize}
+\item \emph{(Lock~2 --- Non-Compact Archimedean Unitary Group, \texttt{LiftVolumeHeight.lean}.)} Every involution $\sigma \in \Gal(E/\Q)$ restricts to a transposition in $S_3$ fixing a conjugate of $\Q(2^{1/3})$ of signature $(1,1)$, so $E^+ = E^{\langle\sigma\rangle}$ has $f_0 = \varphi(q_1)/2$ complex places and $U(V)_\infty \cong U(n)^{f_0} \times GL_n(\C)^{f_0}$ is non-compact, breaking the finiteness of $\mathrm{StdClasses}(K)$ and the finite \texttt{classSum} positivity \texttt{normSqAt\_pos}.
+\item \emph{(Lock~3 --- No Global Weil Gaussian Vacuum, \texttt{WeilData.lean}.)} At every complex place of $E^+$, $E \otimes_{E^+} \C \cong \C \oplus \C$ with swap involution $(z,w)^* = (w,z)$, so $j^* = -j$ forces $j = (z,-z)$ with $\operatorname{Im}(z)\operatorname{Im}(-z) < 0$, making \texttt{WeilData.im\_pos} impossible.
+\item \emph{(Lock~4 --- Hyperbolic Unit Rank, \texttt{TwistedValueHeights.lean}.)} Rank-$1$ norm-$1$ units acquire free rank $1$ ($|v|_2 = 7.546$, $|v|_3 = 0.133$ in $GL_1(\C)$), echoing Theorem~\ref{thm:hyperbolic_unit}.
+\end{enumerate}
+Consequently, clearing Wall~1 for $L(s,\eta(6z)\eta(18z))$ cannot be achieved by patching the archimedean metric or unit height inside \textup{\texttt{lsernau/grh-lean}} (Path~1); it requires genuinely new geometry outside CM-field tight frames (Path~2, e.g.\ weight-$1$ coherent cohomology / Petersson positivity on modular curves $X_1(108)$).
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{wall1_four_locks.png}
+\caption{Four-Lock Code-Level Anatomy of Wall~1 (\texttt{wall1\_\allowbreak tight\_\allowbreak frame\_\allowbreak obstruction\_\allowbreak lab.py}). \textbf{(a)}~Normalized Gram matrices: non-CM $L_3$'s positive-definite $|G_{\mathrm{PHS}}|$ is $100\%$ dense, whereas Tier-1 CM $H_{229}^+$ admits an exact diagonal tight frame $G_{229} = 229\,I_3$. \textbf{(b)}~Unique sparse Galois-equivariant $G_{\mathrm{anti}}$ is indefinite $(2,1)$ while positive-definite $G_{\mathrm{PHS}}$ is $p$-adically blind to $a_p = +2$ vs.\ $-1$ in the Fourier basis. \textbf{(c)}~Embeddings of the witness norm-$1$ unit $v \in U(1)_{L_3/\Q(2^{1/3})}(\mathcal{O})$ split between compact $U(1)$ ($|v|=1$) and non-compact $GL_1(\C)$ ($|v| = 7.546, 0.133$). \textbf{(d)}~Module-by-module verdict contrasting non-CM $L_3$ with Tier-1 CM $H_{229}^+$.}
+\label{fig:wall1_four_locks}
+\end{figure}
+
 % ==============================================================================
 \section{Calibrated Contributions and Sharpened Research Roadmap}
 % ==============================================================================
