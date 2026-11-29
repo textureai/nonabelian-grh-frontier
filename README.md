@@ -56,6 +56,7 @@ Run any (or all) of the eight self-contained verification laboratories:
 | `python3 hardened_artin_clocks_lab.py` | `hardened_artin_clocks.png` | $X = 10^8$ clock hardening (`22/22` zeros), 6-field $S_3$ benchmark, $H_{229}^+$ (`w_2 ζ(-1) = 20,736`, HB `[0.396, 0.541]`), Route-B injected zeros, $p=5,7$ clocks |
 | `python3 audit_grh_lean_803.py <path>` | *(console audit)* | Exhaustive 803-file (477,124-line) static dependency audit of `lsernau/grh-lean` (`grh/src/`) confirming zero Wall 3 |
 | `python3 cluster_d_shintani_h229.py` | *(console audit)* | No-Go Lemma (CM over imag. quad.), exact 29-cone Shintani `Fraction` values ($L(-1,-3,-5,\rho_{229})$ = `8`, `10664`, `144824168`), Cluster-D descent |
+| `python3 independent_checks_1e9_lab.py` | `independent_checks_1e9.png` | Independent 15-digit $q$-series zero audit (23 zeros in $[0,26]$), multithreaded C99 push to $X=10^9$ (`50,847,534` primes, `clock_sieve_1e9.c`), residual decay (`0.00057` on $n\le 10$ with $p^k$), and totally real $S_3$ ($H_{229}^+$) & $D_4$ ($H_{D_4}^+$) Route-B ceilings to $x=2\times 10^7$ |
 
 ### Compiling the Preprint
 
