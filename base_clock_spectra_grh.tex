@@ -1050,7 +1050,7 @@ Consequently, clearing Wall~1 for $L(s,\eta(6z)\eta(18z))$ cannot be achieved by
 \begin{theorem}[Pure-$\Q$ Fixed-Level Cubic-Twist Formal Intertwiner, All-Primes Honda Proof, and the Order-$3$ Zero-Slack Frontier]\label{thm:cubic_intertwiner_order3}
 For any cubefree integer $m \ge 2$ (in particular $m = 2$, controlling $L_3 = \Q(\zeta_3, 2^{1/3})$ and $L(s, \eta(6z)\eta(18z))$), consider the fixed-conductor cubic-twist pair of CM elliptic curves over~$\Q$:
 \[
-  E_1 : y^2 = x^3 - 1 \quad (\text{conductor } 27), \qquad E_{m^2} : y^2 = x^3 - m^2 \quad (\text{conductor } 108 \text{ for } m = 2),
+  E_1 : y^2 = x^3 - 1 \;\; (\text{cond.\ } 144,\; r = 0), \qquad E_{m^2} : y^2 = x^3 - m^2 \;\; (\text{cond.\ } 432,\; r = 1 \text{ at } m = 2),
 \]
 with formal parameter $T = -x/y$ and exact closed-form Fuss--Catalan formal logarithms
 \[
@@ -1082,10 +1082,11 @@ carrying strictly positive projection $+\frac{1}{3}$ on $a_p(\rho_m)$ without ra
 \end{theorem}
 
 \begin{remark}[Empirical Controls and Open Escape Routes Beyond Order-$2$ Theta Functions]\label{rem:order3_escape_routes}
-Three further controls sharpen the boundary of Theorem~\ref{thm:cubic_intertwiner_order3} without overclaiming a general no-go beyond abelian varieties:
+Four further controls sharpen the boundary of Theorem~\ref{thm:cubic_intertwiner_order3} without overclaiming a general no-go beyond abelian varieties:
 \begin{enumerate}[leftmargin=2em,itemsep=1.5pt]
 \item \emph{Hankel and naive modular-exponential controls (\path{hunt_honda_and_hankel_probe.py}, \path{hunt_coupled_oscillators_and_g14.py}):} Passing to $k \times k$ Hankel determinants $H_k(\Phi_2) = \det[\Phi_2[6(i+j)+1]]_{0\le i,j < k}$ ($k \le 15$) yields purely exponential P\'olya--Szeg\H{o} growth $\log|H_k|/k^2 \to 0.49$ alongside $\log D(H_k)/k^2 \sim 2\log k$, preserving the same numerator slack; meanwhile the naive modular exponential $G_{1,4}(q) = \exp(\sum_{n\ge 1} \frac{a_n(E_4)-a_n(E_1)}{n}q^n)$ loses $\Z_p$-integrality at supersingular primes ($v_5(G_{1,4}[35]) < 0$, $v_{11}(G_{1,4}[77]) < 0$) because $1/p!$ leaks across composite indices without a formal-group law.
 \item \emph{Empirical order-$\le 2$ heuristic (not a no-go):} All currently known nonlinear entire functions with Chebotarev-split $p$-adic radii arise from sections of ample line bundles on abelian varieties $\C^g/\Lambda$ (Weierstrass $\sigma_E$, Siegel/Riemann theta functions), where the Appell--Humbert Riemann form fixes exact order $\rho = 2$. This does not preclude non-theta entire constructions of order~$3$ (e.g., non-abelian compositions, modular forms evaluated along cubic curves, or higher-rank non-binary weights $(1,0,2/3)$ / $(0,1,1/3)$ or mean-$1$ multiplicities $(0,3,0), (3,0,1), (6,0,0)$).
+\item \emph{Cross-twist Rankin--Selberg duality, entire divisor theta erasure, and Euler-system localization of Wall~1 (\path{divisor_theta_rankin_selberg_probe.py}):} While single-curve $\operatorname{Sym}^2(E_1)$ erases $\psi_3$, the cross-twist tensor product decomposes over~$\Q$ as $H^1(E_1) \otimes H^1(E_4) \cong \rho_3(-1) \oplus V(g_3)$, giving $L(s, E_1 \times E_4) = L(s-1, \eta(6z)\eta(18z)) \cdot L(s, g_3)$ ($a_p(E_1)a_p(E_4) = p\,a_p(\eta(6z)\eta(18z)) + a_p(g_3)$ verified with $0$ errors for $5 \le p \le 10^4$), where $\rho_3(-1)$ sits on the graph $\Gamma_\iota \subset E_1 \times E_4$ of $\iota : E_1 \xrightarrow{\sim} E_4$. Symmetrizing all three Galois branches into the $\Q$-rational divisor $D_\iota = \Gamma_{\iota_1} + \Gamma_{\iota_2} + \Gamma_{\iota_3}$ yields the exact pure-$\Q$ entire order-$2$ Weierstrass theta function $\Theta_{D_\iota}(z_1, z_2) = \prod_{j=0}^2 \sigma_{E_4}(z_2 - \omega^j 2^{-1/3} z_1) \in \Q[[z_1, z_2]]$, which completely erases the $a_p = +2$ vs.\ $-1$ phase in both $(z_1, z_2)$-jets and $(T_1, T_4)$ formal coordinates (smooth $\Z_p$-integral at both $a_p = +2$ and $-1$, blowing up only at supersingular $p \equiv 2 \pmod 3$). Meanwhile, projecting the Beilinson--Flach Euler system on $E_1 \times E_4$ to $\rho_3(1)$ lands in $H^1(\Q(\mu_m), \rho_3(1))$ (Stark-type $S$-units of $L_3(\mu_m)$, spanned at base level by $u = 1 - 2^{1/3}$ with $v_\ell(\log_\ell u) = 1$ for $\ell \in \{7,13,19,37\}$); by Shapiro's lemma, the Layer-$2$ Selmer target $H^1_{\mathcal{F}}(\Q, \rho_3 \otimes \mathcal{O}/\ell^\nu(-e)) \cong H^1_{\mathcal{F}}(K_3, \mathcal{O}/\ell^\nu(\psi_3)(-e))$ is already governed over $K_3 = \Q(\sqrt{-3})$ by Rubin's elliptic-unit Main Conjecture~\cite{Rubin1991} (for $\ell \nmid 6 \cdot 108$, subject to $w_{K_3} = 6$). Consequently, \textbf{Wall~1 for $p = 3$ is purely analytic} (the \texttt{CMType} / definite-unitary positivity engine in \texttt{star\_inequality}), not algebraic (\texttt{OddSha}).
 \item \emph{Coupled-oscillator and dilation-flow perspective:} At ordinary primes, the two twists $(E_1, E_4)$ act as phase-locked oscillators shifted by $\omega^k = (2/\pi_p)_3^{-1}$ (silent at supersingular $p \equiv 2 \pmod 3$, where $a_p = 0$). Turning this local phase detector into a spectral zero-proof requires a scale-stretching dilation flow matching the $\sim \log T$ density of zeros rather than a fixed-spring coupling.
 \end{enumerate}
 \end{remark}
@@ -1194,6 +1195,9 @@ X.-J.~Li, \emph{The positivity of a sequence of numbers and the Riemann hypothes
 
 \bibitem{MilneCM}
 J.~S.~Milne, \emph{Complex Multiplication}, course notes, version 0.00, 2020, \url{https://www.jmilne.org/math/CourseNotes/CM.pdf}.
+
+\bibitem{Rubin1991}
+K.~Rubin, \emph{The ``main conjectures'' of Iwasawa theory for imaginary quadratic fields}, Invent.\ Math.\ \textbf{103} (1991), no.~1, 25--68.
 
 \bibitem{Rubinstein2026}
 M.~Rubinstein, \emph{Alp\"oge/Claude proof of the Generalized Riemann Hypothesis} (expository outlines and independent Lean/Comparator verification logs), University of Waterloo, November 21--27, 2026, \url{https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/}.

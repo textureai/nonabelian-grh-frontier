@@ -319,7 +319,7 @@ def main():
     print("=" * 92)
     # Build exact Hecke-multiplicative a_n(E_1) and a_n(E_4) for n <= M = 100
     M = 100
-    # E_1 (cond 27): a_2 = 0, a_3 = 0; E_4 (cond 108): a_2 = 0, a_3 = 0 (additive bad reduction at 2, 3!)
+    # E_1 (cond 144): a_2 = 0, a_3 = 0; E_4 (cond 432): a_2 = 0, a_3 = 0 (additive bad reduction at 2, 3!)
     aE1 = [0] * (M + 1)
     aE4 = [0] * (M + 1)
     aE1[1] = 1
