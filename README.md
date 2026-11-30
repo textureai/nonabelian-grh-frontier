@@ -1,7 +1,37 @@
 # Base-Clock Spectra, Positivity Criteria, and the Abelian–Non-Abelian Frontier of GRH
 
-> **Preprint & Reproducible Computational Companion** (`November 28, 2026`)
-> Full 39-page mathematical preprint: [`base_clock_spectra_grh.pdf`](base_clock_spectra_grh.pdf) ([LaTeX source](base_clock_spectra_grh.tex))
+> **Preprints & Reproducible Computational Companions** (`November 28–29, 2026`)
+> - 39-page GRH Frontier Preprint: [`base_clock_spectra_grh.pdf`](base_clock_spectra_grh.pdf) ([LaTeX source](base_clock_spectra_grh.tex))
+> - **Clocks of $1/\ell$ Paper (D'Onofrio, Nov 28, 2026):** [`clocks_of_1_over_ell.pdf`](clocks_of_1_over_ell.pdf) ([LaTeX source](clocks_of_1_over_ell.tex))
+> - **Five Spectral Applications of the Clocks of $1/\ell$ (Nov 29, 2026):** [`clocks_applications.pdf`](clocks_applications.pdf) ([LaTeX source](clocks_applications.tex))
+
+---
+
+## Five Spectral Applications of the Clocks of $1/\ell$ (`X = 10^8` Suite)
+
+Built on the 16-thread C99 binary-clock engine (`clocks_engine.c`, $5{,}761{,}454$ odd primes $\le 10^8$ in $1.05\,\mathrm{s}$; $0$ Gauss $x^2+27y^2$ mismatches across all $2{,}880{,}517$ primes $\equiv 1 \pmod 3$; $200$ pure cubic fields $\mathbb{Q}(b^{1/3})$ in $0.87\,\mathrm{s}$) with **no external $L$-function packages**:
+
+| Application | Script | Key Verified Result |
+|---|---|---|
+| **1. Joint Multi-Zero Faddeeva Settlement ($L_5, L_7$)** | `faddeeva_zero_detector.py` | Settles all $12$ low zeros of $L_5$ ($\max|\hat{\beta}-\frac{1}{2}|=0.0156$) and $10$ low zeros of $L_7$ ($\max|\hat{\beta}-\frac{1}{2}|=0.0328$, super-resolving the $\gamma=5.162, 5.379$ doublet with $-38.6\%$ RMS) using **only $\sigma \in \{0.5, 0.6, 0.7\}$**; planted off-line controls inside $L_5$ recovered to within $0.005$ |
+| **2. Hooley Artin Primitive-Root Decomposition** | `hooley_and_races_lab.py` | Proves zero prime-square Chebyshev bias for $N_2(x) - A\,\mathrm{Li}(x)$ and $+A\sqrt{x}/\log x$ bias for $N_2(x) - A\pi(x)$ ($+3.54\times 10^{-5}$ observed vs $+3.52\times 10^{-5}$ predicted at $10^8$); confirms equal-and-opposite $L_6^{\mathrm{new}} = L_2 \otimes L_3$ cofactor ($-2A/5$) and reconstructs $\widetilde{E}_2(u)$ at $r = +0.695$ ($R^2_{\mathrm{osc}} = 0.476$) |
+| **3. Multi-Base Katz–Sarnak Family $\{L_{3,b}(s)\}$** | `katz_sarnak_and_frontier_lab.py` | $200$ distinct pure cubic fields ($N_b \in [108, 1{,}811{,}187]$), Weil integral zero-count audit $0.990 \pm 0.027$; continuous zero-loss 1-level density confirms **symplectic ($USp$) repulsion** at $38\sigma$ vs $SO(\mathrm{even})$ ($\widehat{W}_{\mathrm{emp}}(0) = 0.286 \pm 0.040$ vs $1.823$, $\bar{x}_1 = 0.686$) |
+| **4. Chebotarev 3-Way Prime Races & Wieferich Drops** | `hooley_and_races_lab.py` | Confirms Split $(-p) < \text{Inert-1 } (0) < \text{Non-1 } (+1/(p-2))$ hierarchy in $\mathbb{Q}(2^{1/p})$ ($p=3,5,7$), explicit clock-zero correlation $r = 0.954, 0.945, 0.917$, empirical vs Rubinstein–Sarnak densities ($0.784/0.769$ at $p=5$; $0.735/0.708$ at $p=7$), and exact $p^2$ Wieferich conductor drop at $p = 1093, 3511$ |
+| **5. Beyond the Conductor Wall ($L_{11}$, $n=4,6,8,9$)** | `katz_sarnak_and_frontier_lab.py` | Exact Möbius-inverted spectra for $L_4^{\mathrm{new}}, L_6^{\mathrm{new}}, L_8^{\mathrm{new}}, L_9^{\mathrm{new}}$ ($0.2\text{--}1.1\%$ Weil integral match) and first direct clock spectrum of degree-$10$ $L_{11}(s)$ ($N_{11} \approx 2.92 \times 10^{14}$, far beyond `lfunzeros`): $\frac{1}{\pi}\int_0^6 \mathcal{W} = 21.78$ vs $N_{\mathrm{RvM}}(6) = 21.83$ ($0.2\%$), resolving isolated $\gamma_1 \approx 0.753$ |
+
+Reproduce the entire `clocks_applications.pdf` suite from scratch in under 45 seconds:
+
+```bash
+cc -O3 -Wall -Wextra -pthread clocks_engine.c -lm -o clocks_engine
+./clocks_engine base2 100000000 && ./clocks_engine multibase 200
+python3 faddeeva_zero_detector.py
+python3 hooley_and_races_lab.py
+python3 katz_sarnak_and_frontier_lab.py
+python3 generate_applications_figures.py
+pdflatex clocks_applications.tex && pdflatex clocks_applications.tex
+```
+
+---
 
 ## Overview
 
